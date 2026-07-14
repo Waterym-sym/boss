@@ -102,6 +102,22 @@ http://127.0.0.1:8080
 
 ---
 
+## 未纳入仓库的大文件
+
+受 GitHub 单文件 **100MB** 限制，以下内容已写入 `.gitignore`，需本地保留或自行用网盘 / Release 附件分发：
+
+| 文件 | 约大小 |
+|------|--------|
+| `03-系统演示视频.mp4` | 149 MB |
+| `06-数据库脚本文件.sql` | 110 MB |
+| `01-程序源码/sql/spiderdatabase.sql` | 110 MB |
+| `01-程序源码/model/salary/data/processed_data.csv` | 164 MB |
+| `01-程序源码/demo/`、`01-程序源码/build/` | 虚拟环境与打包产物 |
+
+可继续使用仓库内较小的 `01-程序源码/sql/cleanse.sql`、`insert_jobs.sql` 作为参考；完整库请在本地导入未上传的 SQL。
+
+---
+
 ## 开源协议
 
 本项目采用 [Apache License 2.0](./01-程序源码/LICENSE) 开源。
