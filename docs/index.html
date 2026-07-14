@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KOISHI 招聘大数据分析平台 — 开源的岗位采集、可视化、薪资推测与岗位匹配系统">
+  <title>KOISHI · 招聘大数据分析平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #13233a;
+      --ink-soft: #243552;
+      --paper: #eef2f6;
+      --panel: #ffffff;
+      --signal: #1f7a6c;
+      --signal-deep: #155e53;
+      --salary: #c45c26;
+      --mute: #5a6b7d;
+      --line: #cfd7e1;
+      --ticker: #0e1a2b;
+      --radius: 4px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans SC", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* —— Nav —— */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: Outfit, sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .brand span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--mute);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--mute);
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: Outfit, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--signal);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--signal-deep); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover { border-color: var(--ink-soft); }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: min(92vh, 820px);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: var(--ink);
+      color: #f4f7fa;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(19, 35, 58, 0.92) 0%, rgba(19, 35, 58, 0.55) 42%, rgba(19, 35, 58, 0.25) 100%),
+        url("./assets/0707-java岗位分析页面.png") center / cover no-repeat;
+      transform: scale(1.02);
+      animation: hero-in 1.2s ease both;
+    }
+
+    @keyframes hero-in {
+      from { opacity: 0; transform: scale(1.06); }
+      to { opacity: 1; transform: scale(1.02); }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 5.5rem 0 4.5rem;
+      max-width: 34rem;
+      animation: rise 0.9s 0.15s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-brand {
+      font-family: Outfit, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-brand em {
+      font-style: normal;
+      color: #7fd0c3;
+      font-size: 0.28em;
+      letter-spacing: 0.18em;
+      display: block;
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: Outfit, sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.35;
+      margin-bottom: 0.85rem;
+      color: #fff;
+    }
+
+    .hero p {
+      color: #c5d0dc;
+      font-size: 1.02rem;
+      margin-bottom: 1.6rem;
+      max-width: 28rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero .btn-primary { background: #2a9b8a; }
+    .hero .btn-primary:hover { background: #238575; }
+    .hero .btn-ghost {
+      border-color: rgba(255,255,255,0.35);
+      color: #fff;
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 3;
+      background: var(--ticker);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.2rem;
+      padding: 0.85rem 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: #9db4c8;
+      animation: tick 38s linear infinite;
+      width: max-content;
+    }
+
+    .ticker b { color: #7fd0c3; font-weight: 500; }
+    .ticker .pay { color: #f0a070; }
+
+    @keyframes tick {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* —— Sections —— */
+    section { padding: 4.5rem 0; }
+
+    .section-head {
+      max-width: 36rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-head h2 {
+      font-family: Outfit, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-head p { color: var(--mute); }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 0.55rem;
+    }
+
+    /* Features — one column purpose blocks, not card grid of fluff */
+    .feature-list {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 1.5rem;
+      padding: 1.55rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .feature strong {
+      font-family: Outfit, sans-serif;
+      font-size: 0.95rem;
+      color: var(--signal);
+    }
+
+    .feature h3 {
+      font-family: Outfit, sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature p { color: var(--mute); max-width: 42rem; }
+
+    /* Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .pipe {
+      background: var(--panel);
+      padding: 1.4rem 1.2rem;
+      min-height: 9rem;
+    }
+
+    .pipe .step {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--salary);
+      margin-bottom: 0.6rem;
+    }
+
+    .pipe h3 {
+      font-family: Outfit, sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pipe p {
+      font-size: 0.9rem;
+      color: var(--mute);
+    }
+
+    /* Deploy */
+    .deploy {
+      background: var(--ink);
+      color: #e8eef4;
+    }
+
+    .deploy .section-head p { color: #9db0c4; }
+
+    .code-panel {
+      background: #0b1524;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1.35rem 1.4rem;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #b7c7d8;
+    }
+
+    .code-panel .c { color: #6f8299; }
+    .code-panel .k { color: #7fd0c3; }
+
+    .deploy-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+
+    /* Gallery */
+    .shots {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1rem;
+    }
+
+    .shots figure {
+      margin: 0;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .shots img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.5s ease;
+    }
+
+    .shots figure:hover img { transform: scale(1.03); }
+
+    .shots figcaption {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--mute);
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .shot-stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* Open source */
+    .oss-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .meta-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .meta-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .meta-list span { color: var(--mute); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0 2.5rem;
+      color: var(--mute);
+      font-size: 0.9rem;
+    }
+
+    footer .brand {
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links .hide-sm { display: none; }
+      .feature { grid-template-columns: 1fr; gap: 0.35rem; }
+      .pipeline { grid-template-columns: 1fr 1fr; }
+      .shots, .oss-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding-top: 4rem; }
+    }
+
+    @media (max-width: 520px) {
+      .pipeline { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 1.5rem, var(--max)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-media, .hero-copy, .ticker-track, .shots img {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">KOISHI <span>Data</span></a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#features">能力</a>
+        <a class="hide-sm" href="#arch">架构</a>
+        <a class="hide-sm" href="#deploy">部署</a>
+        <a class="hide-sm" href="#gallery">预览</a>
+        <a class="btn btn-primary" href="../DEPLOY.md">部署指南</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <div class="hero-brand"><em>OPEN SOURCE</em>KOISHI</div>
+      <h1>把招聘市场说清楚：采集、看板、薪资与匹配</h1>
+      <p>基于 Boss 直聘等岗位数据的开源分析平台。Flask 全栈、MySQL 存储、机器学习薪资推测与岗位推荐。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="../DEPLOY.md">开始部署</a>
+        <a class="btn btn-ghost" href="../README.md">开源介绍</a>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Java · 本科 · 3–5年 · <span class="pay">18–30k</span></span>
+        <span>Python · 硕 · 1–3年 · <span class="pay">15–25k</span></span>
+        <span>Web前端 · 专科 · 应届 · <span class="pay">8–12k</span></span>
+        <span>技能热词 <b>SpringBoot</b> · <b>Kubernetes</b> · <b>MySQL</b></span>
+        <span>Android · 本科 · 5–10年 · <span class="pay">25–40k</span></span>
+        <span>岗位匹配 · 词云 · 雷达图 · 经验分布</span>
+        <span>Java · 本科 · 3–5年 · <span class="pay">18–30k</span></span>
+        <span>Python · 硕 · 1–3年 · <span class="pay">15–25k</span></span>
+        <span>Web前端 · 专科 · 应届 · <span class="pay">8–12k</span></span>
+        <span>技能热词 <b>SpringBoot</b> · <b>Kubernetes</b> · <b>MySQL</b></span>
+        <span>Android · 本科 · 5–10年 · <span class="pay">25–40k</span></span>
+        <span>岗位匹配 · 词云 · 雷达图 · 经验分布</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2>一条链路：从数据到决策</h2>
+        <p>围绕本地人才市场样本，提供可复现的分析与推断，而不是零散的图表页面。</p>
+      </div>
+      <div class="feature-list">
+        <article class="feature">
+          <strong>采集</strong>
+          <div>
+            <h3>岗位爬虫</h3>
+            <p>城市、职位等多维采集配置，数据可写入本地或 MySQL，支撑后续分析更新。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <strong>看板</strong>
+          <div>
+            <h3>多技术栈行情</h3>
+            <p>Java、Python、前端、移动端等方向的学历 / 经验分布、薪资对照与雷达图。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <strong>推断</strong>
+          <div>
+            <h3>薪资推测</h3>
+            <p>结合经验、学历、城市等特征，调用回归类模型给出可参考的薪资区间。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <strong>推荐</strong>
+          <div>
+            <h3>岗位匹配</h3>
+            <p>按技能与意向检索相关岗位，并输出匹配度排序，便于对照市场机会。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="arch">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Architecture</p>
+        <h2>模块怎么协作</h2>
+        <p>源码集中在 <code>01-程序源码</code>，按爬虫 / 后端 / 算法 / 前端拆分。</p>
+      </div>
+      <div class="pipeline">
+        <div class="pipe">
+          <div class="step">01</div>
+          <h3>sprider/</h3>
+          <p>DrissionPage 等采集岗位描述与结构化字段。</p>
+        </div>
+        <div class="pipe">
+          <div class="step">02</div>
+          <h3>MySQL</h3>
+          <p>导入脚本建库，Flask-SQLAlchemy / pymysql 读写。</p>
+        </div>
+        <div class="pipe">
+          <div class="step">03</div>
+          <h3>model · speculate · match</h3>
+          <p>清洗统计、薪资模型、技能匹配与词云。</p>
+        </div>
+        <div class="pipe">
+          <div class="step">04</div>
+          <h3>Flask · templates</h3>
+          <p>登录鉴权、ECharts 看板、推测与匹配页面。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deploy" id="deploy">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Deploy</p>
+        <h2>本地五分钟跑起来</h2>
+        <p>默认监听 <strong>8080</strong>。数据库连接请改成你的 MySQL 账号与库名。</p>
+      </div>
+      <pre class="code-panel"><span class="c"># 进入源码目录</span>
+<span class="k">cd</span> 01-程序源码
+
+<span class="c"># 安装依赖</span>
+pip install -r requirements.txt
+
+<span class="c"># 导入 SQL，并修改 app.py 中的数据库 URI</span>
+<span class="c"># mysql+pymysql://user:pass@localhost:3306/recruitment</span>
+
+<span class="c"># 启动</span>
+python app.py
+
+<span class="c"># 浏览器打开</span>
+http://127.0.0.1:8080</pre>
+      <div class="deploy-actions">
+        <a class="btn btn-primary" href="../DEPLOY.md">完整部署说明</a>
+        <a class="btn btn-ghost" href="../01-程序源码/打包.md">打包为 exe</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Preview</p>
+        <h2>系统运行截图</h2>
+        <p>登录注册、岗位分析、薪资预测与匹配结果。</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="./assets/0707-java岗位分析页面.png" alt="Java 岗位分析页面" width="960" height="640" loading="lazy">
+          <figcaption>Java 岗位分析看板</figcaption>
+        </figure>
+        <div class="shot-stack">
+          <figure>
+            <img src="./assets/0705-薪资预测页面.png" alt="薪资预测页面" width="640" height="400" loading="lazy">
+            <figcaption>薪资预测</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/0703-岗位分类与匹配页面.png" alt="岗位匹配页面" width="640" height="400" loading="lazy">
+            <figcaption>岗位分类与匹配</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="oss">
+    <div class="wrap oss-grid">
+      <div>
+        <p class="eyebrow">Open Source</p>
+        <h2 style="font-family:Outfit,sans-serif;font-size:1.85rem;margin:0.4rem 0 0.8rem;">开源说明</h2>
+        <p style="color:var(--mute);margin-bottom:1rem;">
+          以 Apache-2.0 协议发布。欢迎在学习、毕设与研究场景中使用与二次开发。
+          对第三方招聘站点的数据采集，请自行遵守网站条款与相关法律。
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="../README.md">阅读 README</a>
+          <a class="btn btn-ghost" href="../01-程序源码/LICENSE">查看 License</a>
+        </div>
+      </div>
+      <ul class="meta-list">
+        <li><span>品牌 / 产品名</span><strong>KOISHI</strong></li>
+        <li><span>核心框架</span><strong>Flask + MySQL</strong></li>
+        <li><span>算法</span><strong>sklearn / XGBoost / LightGBM</strong></li>
+        <li><span>默认端口</span><strong>8080</strong></li>
+        <li><span>许可证</span><strong>Apache License 2.0</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand">KOISHI</div>
+      <p>招聘大数据分析平台 · 开源项目介绍页</p>
+      <p style="margin-top:0.5rem;">源码目录 <code>01-程序源码</code> · 文档 <a href="../README.md">README</a> · <a href="../DEPLOY.md">DEPLOY</a></p>
+    </div>
+  </footer>
+</body>
+</html>

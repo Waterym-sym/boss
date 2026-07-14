@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="KOISHI数据平台 - 岗位分类与匹配">
+    <meta name="author" content="KOISHI">
+
+    <title>KOISHI - 数据平台 - 岗位分类与匹配</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="/static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="/static/css/sb-admin-2.min.css" rel="stylesheet">
+    <script src="/static/js/echarts.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery-resize/1.1/jquery.ba-resize.js"></script>
+    <script src="https://cdn.bootcss.com/jquery-resize/1.1/jquery.ba-resize.min.js"></script>
+    <style>
+        /* 全局字体设置 */
+        body {
+            font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 标题和时间栏样式 */
+        .page-header {
+            background: #fff;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .date-display {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+
+        .date-display i {
+            color: #1677ff;
+            margin-right: 6px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        /* 标签样式 */
+        .badge {
+            padding: 0.5em 1em;
+            border-radius: 20px;
+            font-weight: normal;
+        }
+
+        .badge-light {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+
+        /* 进度条样式 */
+        .progress {
+            border-radius: 10px;
+            margin-bottom: 2px;
+            background-color: #e9ecef;
+        }
+
+        .progress-bar {
+            border-radius: 10px;
+        }
+
+        /* 筛选标签栏 */
+        .badge {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .badge:hover {
+            background-color: #e9ecef;
+        }
+
+        .badge-primary {
+            background-color: #1677ff;
+        }
+
+        /* 排序选项 */
+        .cursor-pointer {
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+            padding: 0 12px;
+        }
+
+        .cursor-pointer:hover {
+            color: #1677ff !important;
+        }
+
+        .cursor-pointer.active {
+            color: #1677ff !important;
+            font-weight: 500;
+        }
+
+        /* 搜索栏样式 */
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            margin-right: 16px;
+        }
+
+        .search-input .form-control {
+            height: 48px;
+            font-size: 16px;
+            border-radius: 24px;
+            padding-left: 48px;
+            border: 2px solid #e8e8e8;
+            transition: all 0.3s ease;
+        }
+
+        .search-input .form-control:focus {
+            border-color: #1677ff;
+            box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+        }
+
+        .search-input i.fas.fa-search {
+            font-size: 18px;
+            left: 20px !important;
+            top: 15px !important;
+        }
+
+        .btn-advanced-filter {
+            height: 48px;
+            border-radius: 24px;
+            padding: 0 24px;
+            font-size: 16px;
+            font-weight: 500;
+            background: #1677ff;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-advanced-filter:hover {
+            background: #0958d9;
+            transform: translateY(-1px);
+        }
+
+        /* 高级筛选面板样式 */
+        #advancedFilter {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-top: 16px;
+            padding: 24px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border-radius: 6px;
+            border: 1px solid #d9d9d9;
+            padding: 8px 12px;
+            height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #1677ff;
+            box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* 岗位卡片样式 */
+        .job-card {
+            padding: 24px;
+            border-radius: 12px;
+            background: #fff;
+            transition: all 0.3s ease;
+            border: none !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-right: 12px;
+        }
+
+        .job-title:hover {
+            color: #1677ff;
+        }
+
+        .job-salary {
+            color: #ff4d4f;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .job-tags {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+
+        .job-tag {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 16px;
+            color: #666;
+        }
+
+        .job-tag i {
+            margin-right: 4px;
+            font-size: 14px;
+            color: #1677ff;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .company-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            margin-right: 12px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .company-logo i {
+            font-size: 20px;
+            color: #1677ff;
+        }
+
+        .company-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            margin-right: 12px;
+        }
+
+        .company-meta {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* 收藏按钮样式 */
+        .favorite-btn {
+            color: #666;
+            transition: all 0.3s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f5f5f5;
+        }
+
+        .favorite-btn:hover {
+            background: #ffe6e6;
+            color: #ff4d4f;
+        }
+
+        .favorite-btn.active {
+            background: #ff4d4f;
+            color: #fff;
+        }
+
+        .favorite-btn i {
+            font-size: 16px;
+        }
+
+        /* 福利标签样式 */
+        .welfare-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .welfare-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .welfare-tag:hover {
+            background: #e6f4ff;
+            color: #1677ff;
+        }
+
+        .welfare-tag i {
+            margin-right: 4px;
+            font-size: 14px;
+        }
+
+        /* 减少主内容区域与顶部的间距 */
+        .topbar {
+            margin-bottom: 1rem !important;
+        }
+
+        /* 数据可视化区域样式 */
+        .chart-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .chart-container:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .chart-wrapper {
+            padding: 0 24px 24px;
+            height: 380px;
+        }
+
+        /* 图表图例样式 */
+        .chart-legend {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 6px;
+        }
+
+        /* 图表提示框样式 */
+        .chart-tooltip {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-radius: 4px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+            padding: 8px 12px !important;
+            border: none !important;
+        }
+
+        .chart-tooltip-title {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .chart-tooltip-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .chart-tooltip-value {
+            font-weight: 500;
+            color: #1677ff;
+            margin-left: 12px;
+        }
+
+        /* 薪资范围和工作地点样式 */
+        .input-group .dropdown-toggle {
+            border-color: #d9d9d9;
+            color: #666;
+        }
+
+        .input-group .dropdown-toggle:hover,
+        .input-group .dropdown-toggle:focus {
+            background-color: #f5f5f5;
+            border-color: #d9d9d9;
+            color: #666;
+        }
+
+        .dropdown-item {
+            padding: 8px 16px;
+            color: #666;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #e6f4ff;
+            color: #1677ff;
+        }
+
+        .dropdown-item.active {
+            background-color: #1677ff;
+            color: #fff;
+        }
+
+        #salaryMin,
+        #salaryMax {
+            width: 100px;
+        }
+
+        .input-group-text {
+            background-color: #f5f5f5;
+            border-color: #d9d9d9;
+            color: #666;
+        }
+
+        #workLocation {
+            border-right: 0;
+        }
+
+        .input-group>.form-control:focus {
+            border-color: #1677ff;
+            box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+            z-index: 3;
+        }
+
+        .job-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .company-logo {
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .match-rate {
+            text-align: right;
+        }
+
+        .progress {
+            border-radius: 10px;
+            margin-bottom: 2px;
+            background-color: #e9ecef;
+        }
+
+        .progress-bar {
+            border-radius: 10px;
+        }
+
+        .badge {
+            padding: 0.5em 1em;
+            border-radius: 20px;
+            font-weight: normal;
+        }
+
+        .badge-light {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+
+        .badge-info {
+            background-color: #e3f2fd;
+            color: #0d6efd;
+        }
+
+        .badge-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .hr-info img {
+            object-fit: cover;
+        }
+
+        .btn-primary {
+            border-radius: 20px;
+            padding: 0.375rem 1.5rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .text-primary {
+            color: #0d6efd !important;
+        }
+
+        .text-success {
+            color: #2e7d32 !important;
+        }
+
+        .text-muted {
+            color: #6c757d !important;
+        }
+
+        .company-info small {
+            font-size: 0.85rem;
+        }
+
+        #loadingSpinner {
+            margin: 2rem 0;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="#">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">KOISHI <sup>数据平台</sup></div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item active">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>首页</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+                    aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>开发岗</span>
+                </a>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Development</h6>
+                        <a class="collapse-item" href="java.html">Java</a>
+                        <a class="collapse-item" href="python.html">Python</a>
+                        <a class="collapse-item" href="c.html">C/C++</a>
+                        <a class="collapse-item" href="c23.html">C#/.net</a>
+                        <a class="collapse-item" href="u3d-ue.html">unity3D/UE</a>
+                        <a class="collapse-item" href="php.html">PHP</a>
+                        <a class="collapse-item" href="web.html">web前端</a>
+                        <a class="collapse-item" href="ios.html">IOS</a>
+                        <a class="collapse-item" href="android.html">Android</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Utilities Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                    aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>非开发岗</span>
+                </a>
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Non-development</h6>
+                        <a class="collapse-item" href="algorithm.html">算法工程师</a>
+                        <a class="collapse-item" href="test.html">测试工程师</a>
+                        <a class="collapse-item" href="oam.html">运维工程师</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                    aria-expanded="true" aria-controls="collapsePages">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>分析</span>
+                </a>
+                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Tools</h6>
+                        <a class="collapse-item" href="salary-speculate.html">薪资预测</a>
+                        <a class="collapse-item" href="job-speculate.html">岗位分类与匹配</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <!-- 标题和时间栏 -->
+                    <div class="page-header d-flex justify-content-between align-items-center w-100">
+                        <h1 class="page-title">岗位分类与匹配</h1>
+                        <div class="date-display">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span id="currentDate"></span>
+                        </div>
+                    </div>
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
+                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                        <li class="nav-item dropdown no-arrow d-sm-none">
+                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-search fa-fw"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    <!-- 搜索和筛选区域 -->
+                    <div class="search-container text-center mb-4">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="search-input position-relative">
+                                <i class="fas fa-search position-absolute"
+                                    style="left: 15px; top: 12px; color: #999;"></i>
+                                <input type="text" class="form-control pl-5" style="height: 44px;"
+                                    placeholder="搜索职位、公司或关键词">
+                            </div>
+                            <button class="btn btn-primary px-4" style="height: 44px;" onclick="toggleAdvancedFilter()">
+                                <i class="fas fa-sliders-h mr-2"></i>高级筛选
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 快速筛选标签栏 -->
+                    <div class="bg-white rounded-lg shadow-sm p-4 mb-4">
+                        <div class="d-flex flex-wrap" style="gap: 10px;">
+                            <span class="badge badge-primary px-3 py-2">全部</span>
+                            <span class="badge badge-light px-3 py-2">Java</span>
+                            <span class="badge badge-light px-3 py-2">Python</span>
+                            <span class="badge badge-light px-3 py-2">C/C++</span>
+                            <span class="badge badge-light px-3 py-2">C#/.net</span>
+                            <span class="badge badge-light px-3 py-2">unity3D/UE</span>
+                            <span class="badge badge-light px-3 py-2">PHP</span>
+                            <span class="badge badge-light px-3 py-2">web前端</span>
+                            <span class="badge badge-light px-3 py-2">IOS</span>
+                            <span class="badge badge-light px-3 py-2">Android</span>
+                            <span class="badge badge-light px-3 py-2">算法</span>
+                            <span class="badge badge-light px-3 py-2">测试</span>
+                            <span class="badge badge-light px-3 py-2">运维</span>
+                        </div>
+                    </div>
+
+                    <!-- 主内容区域 -->
+                    <main class="container-fluid px-4">
+
+                        <!-- 高级筛选面板 -->
+                        <div class="bg-white rounded-lg shadow-sm p-4 mb-4" id="advancedFilter" style="display: none;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="row mb-4">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">公司规模</label>
+                                    <select class="form-control">
+                                        <option value="">不限</option>
+                                        <option value="0-20">0-20人</option>
+                                        <option value="20-100">20-100人</option>
+                                        <option value="100-500">100-500人</option>
+                                        <option value="500+">500人以上</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">工作经验</label>
+                                    <select class="form-control">
+                                        <option value="">不限</option>
+                                        <option value="0">应届生</option>
+                                        <option value="1-3">1-3年</option>
+                                        <option value="3-5">3-5年</option>
+                                        <option value="5+">5年以上</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">学历要求</label>
+                                    <select class="form-control">
+                                        <option value="">不限</option>
+                                        <option value="college">大专</option>
+                                        <option value="bachelor">本科</option>
+                                        <option value="master">硕士</option>
+                                        <option value="phd">博士</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">薪资范围</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="salaryMin" placeholder="最低薪资"
+                                            min="0" step="1">
+                                        <div class="input-group-append input-group-prepend">
+                                            <span class="input-group-text">k -</span>
+                                        </div>
+                                        <input type="number" class="form-control" id="salaryMax" placeholder="最高薪资"
+                                            min="0" step="1">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                                data-toggle="dropdown" aria-haspopup="true"
+                                                aria-expanded="false">k</button>
+                                            <div class="dropdown-menu">
+                                                <a class="dropdown-item salary-option" href="#" data-min="0"
+                                                    data-max="10">10k以下</a>
+                                                <a class="dropdown-item salary-option" href="#" data-min="10"
+                                                    data-max="20">10-20k</a>
+                                                <a class="dropdown-item salary-option" href="#" data-min="20"
+                                                    data-max="30">20-30k</a>
+                                                <a class="dropdown-item salary-option" href="#" data-min="30"
+                                                    data-max="50">30-50k</a>
+                                                <a class="dropdown-item salary-option" href="#" data-min="50"
+                                                    data-max="">50k以上</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">工作地点</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="workLocation" placeholder="请输入工作地点">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                                data-toggle="dropdown" aria-haspopup="true"
+                                                aria-expanded="false">选择城市</button>
+                                            <div class="dropdown-menu">
+                                                <a class="dropdown-item city-option" href="#">北京</a>
+                                                <a class="dropdown-item city-option" href="#">上海</a>
+                                                <a class="dropdown-item city-option" href="#">广州</a>
+                                                <a class="dropdown-item city-option" href="#">深圳</a>
+                                                <a class="dropdown-item city-option" href="#">杭州</a>
+                                                <a class="dropdown-item city-option" href="#">南京</a>
+                                                <a class="dropdown-item city-option" href="#">成都</a>
+                                                <a class="dropdown-item city-option" href="#">武汉</a>
+                                                <a class="dropdown-item city-option" href="#">西安</a>
+                                                <a class="dropdown-item city-option" href="#">苏州</a>
+                                                <a class="dropdown-item city-option" href="#">天津</a>
+                                                <a class="dropdown-item city-option" href="#">重庆</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">岗位类别</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="jobCategory" placeholder="请选择岗位类别">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                                data-toggle="dropdown" aria-haspopup="true"
+                                                aria-expanded="false">选择岗位</button>
+                                            <div class="dropdown-menu">
+                                                <a class="dropdown-item job-category-option" href="#">Java</a>
+                                                <a class="dropdown-item job-category-option" href="#">Python</a>
+                                                <a class="dropdown-item job-category-option" href="#">C/C++</a>
+                                                <a class="dropdown-item job-category-option" href="#">C#/.net</a>
+                                                <a class="dropdown-item job-category-option" href="#">unity3D/UE</a>
+                                                <a class="dropdown-item job-category-option" href="#">PHP</a>
+                                                <a class="dropdown-item job-category-option" href="#">web前端</a>
+                                                <a class="dropdown-item job-category-option" href="#">IOS</a>
+                                                <a class="dropdown-item job-category-option" href="#">Android</a>
+                                                <a class="dropdown-item job-category-option" href="#">算法</a>
+                                                <a class="dropdown-item job-category-option" href="#">测试</a>
+                                                <a class="dropdown-item job-category-option" href="#">运维</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <label class="form-label">职位描述</label>
+                                    <textarea class="form-control" rows="4" style="resize: vertical; min-height: 100px;"
+                                        placeholder="请输入职位描述或需求..."></textarea>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <label class="form-label">技能要求</label>
+                                    <div class="skill-tags mb-2" id="selectedSkills">
+                                        <!-- 已选技能标签将在这里动态显示 -->
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="skillInput" placeholder="添加自定义技能标签">
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary" type="button"
+                                                id="addSkillBtn">添加</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <label class="form-label">福利要求</label>
+                                    <div class="welfare-options">
+                                        <div class="row">
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare1">
+                                                    <label class="custom-control-label" for="welfare1">
+                                                        <i class="fas fa-shield-alt mr-1 text-primary"></i>五险一金
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare2">
+                                                    <label class="custom-control-label" for="welfare2">
+                                                        <i class="fas fa-gift mr-1 text-warning"></i>年终奖
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare3">
+                                                    <label class="custom-control-label" for="welfare3">
+                                                        <i class="fas fa-umbrella-beach mr-1 text-success"></i>带薪年假
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare4">
+                                                    <label class="custom-control-label" for="welfare4">
+                                                        <i class="fas fa-clock mr-1 text-info"></i>弹性工作
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare5">
+                                                    <label class="custom-control-label" for="welfare5">
+                                                        <i class="fas fa-graduation-cap mr-1 text-purple"></i>培训机会
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare6">
+                                                    <label class="custom-control-label" for="welfare6">
+                                                        <i class="fas fa-utensils mr-1 text-danger"></i>免费三餐
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare7">
+                                                    <label class="custom-control-label" for="welfare7">
+                                                        <i class="fas fa-bus mr-1 text-secondary"></i>交通补贴
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 col-6 mb-2">
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="welfare8">
+                                                    <label class="custom-control-label" for="welfare8">
+                                                        <i class="fas fa-home mr-1 text-info"></i>住房补贴
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-light mr-2" id="resetBtn">重置</button>
+                                <button class="btn btn-primary" id="matchBtn">开始匹配</button>
+                            </div>
+                        </div>
+
+                        <!-- 排序选项 -->
+                        <!-- <div class="d-flex align-items-center mb-4">
+                            <div class="cursor-pointer active">最新</div>
+                            <div class="cursor-pointer">最热</div>
+                            <div class="cursor-pointer">薪资最高</div>
+                            <div class="cursor-pointer">匹配度</div>
+                        </div> -->
+
+                        <!-- 添加岗位卡片展示区域 -->
+                        <div class="job-cards-container mt-4" id="jobCardsContainer">
+                            <div class="row" id="jobCards">
+                                <!-- 岗位卡片将在这里动态生成 -->
+                            </div>
+                        </div>
+
+                        <!-- 添加加载动画 -->
+                        <div class="text-center mt-4 d-none" id="loadingSpinner">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">加载中...</span>
+                            </div>
+                        </div>
+
+                        <!-- 数据可视化区域 -->
+                        <div class="mt-5">
+                            <div class="row">
+                                <!-- 技能匹配雷达图 -->
+                                <div class="col-lg-6 mb-4">
+                                    <div class="chart-container">
+                                        <div class="chart-wrapper">
+                                            <h5 class="chart-title">技能匹配雷达图</h5>
+                                            <div id="skillRadarChart" style="height: 300px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 岗位匹配度矩阵 -->
+                                <div class="col-lg-6 mb-4">
+                                    <div class="chart-container">
+                                        <div class="chart-wrapper">
+                                            <h5 class="chart-title">岗位匹配度矩阵</h5>
+                                            <div id="matchMatrixChart" style="height: 300px;"></div>
+                                            <div class="text-center mt-2">
+                                                <!-- <button class="btn btn-sm btn-outline-primary active"
+                                                    data-sort="match">匹配度</button>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    data-sort="salary">薪资</button>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    data-sort="date">发布时间</button> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- 岗位需求趋势图 -->
+                                <div class="col-lg-6 mb-4">
+                                    <div class="chart-container">
+                                        <div class="chart-wrapper">
+                                            <h5 class="chart-title">岗位需求趋势图</h5>
+                                            <div id="trendChart" style="height: 300px;"></div>
+                                            <div class="text-center mt-2">
+                                                <!-- <button class="btn btn-sm btn-outline-primary active"
+                                                    data-filter="all">全部</button>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    data-filter="industry">行业</button>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    data-filter="function">职能</button> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 技能关联网络图 -->
+                                <div class="col-lg-6 mb-4">
+                                    <div class="chart-container">
+                                        <div class="chart-wrapper">
+                                            <h5 class="chart-title">技能关联网络图</h5>
+                                            <div id="skillNetworkChart" style="height: 300px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; KOISHI DATA </span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/static/vendor/jquery/jquery.min.js"></script>
+    <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/static/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/static/js/sb-admin-2.min.js"></script>
+
+    <!-- 引入图表初始化脚本 -->
+    <script src="/static/js/job-speculate-charts.js"></script>
+
+    <script>
+        // 获取 CSRF 令牌
+        var csrfToken = "{{ csrf_token() }}";
+
+        // 设置 AJAX 默认 headers
+        $.ajaxSetup({
+            beforeSend: function (xhr, settings) {
+                if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+                    xhr.setRequestHeader("X-CSRFToken", csrfToken);
+                }
+            }
+        });
+
+        // 显示当前日期
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+
+        // 切换高级筛选面板
+        function toggleAdvancedFilter() {
+            const filterPanel = document.getElementById('advancedFilter');
+            if (filterPanel.style.display === 'none') {
+                filterPanel.style.display = 'block';
+            } else {
+                filterPanel.style.display = 'none';
+            }
+        }
+
+        // 收藏按钮点击效果
+        $(document).on('click', '.favorite-btn', function () {
+            const icon = $(this).find('i');
+            if (icon.hasClass('far')) {
+                icon.removeClass('far').addClass('fas');
+                $(this).addClass('active');
+            } else {
+                icon.removeClass('fas').addClass('far');
+                $(this).removeClass('active');
+            }
+        });
+
+        // 标签点击效果
+        $('.badge').click(function () {
+            $('.badge').removeClass('badge-primary').addClass('badge-light');
+            $(this).removeClass('badge-light').addClass('badge-primary');
+        });
+
+        // 排序选项点击效果
+        $('.cursor-pointer').click(function () {
+            $('.cursor-pointer').removeClass('active');
+            $(this).addClass('active');
+        });
+
+        // 页面加载完成后执行
+        $(document).ready(function () {
+            updateCurrentDate();
+            initializeCharts(); // 初始化所有图表
+        });
+
+        // 薪资范围下拉选择
+        $('.salary-option').click(function (e) {
+            e.preventDefault();
+            const min = $(this).data('min');
+            const max = $(this).data('max');
+
+            $('.salary-option').removeClass('active');
+            $(this).addClass('active');
+
+            $('#salaryMin').val(min);
+            $('#salaryMax').val(max);
+        });
+
+        // 薪资输入框联动
+        $('#salaryMin, #salaryMax').on('input', function () {
+            const min = $('#salaryMin').val();
+            const max = $('#salaryMax').val();
+
+            // 移除所有下拉选项的激活状态
+            $('.salary-option').removeClass('active');
+
+            // 查找并激活匹配的下拉选项
+            $('.salary-option').each(function () {
+                if ($(this).data('min') == min && $(this).data('max') == max) {
+                    $(this).addClass('active');
+                }
+            });
+        });
+
+        // 工作地点下拉选择
+        $('.city-option').click(function (e) {
+            e.preventDefault();
+            const city = $(this).text();
+
+            $('.city-option').removeClass('active');
+            $(this).addClass('active');
+
+            $('#workLocation').val(city);
+        });
+
+        // 工作地点输入框联动
+        $('#workLocation').on('input', function () {
+            const city = $(this).val();
+
+            // 移除所有下拉选项的激活状态
+            $('.city-option').removeClass('active');
+
+            // 查找并激活匹配的下拉选项
+            $('.city-option').each(function () {
+                if ($(this).text() === city) {
+                    $(this).addClass('active');
+                }
+            });
+        });
+
+        // 行业领域下拉选择
+        $('.industry-option').click(function (e) {
+            e.preventDefault();
+            const industry = $(this).text();
+
+            $('.industry-option').removeClass('active');
+            $(this).addClass('active');
+
+            $('#industry').val(industry);
+        });
+
+        // 行业领域输入框联动
+        $('#industry').on('input', function () {
+            const industry = $(this).val();
+
+            // 移除所有下拉选项的激活状态
+            $('.industry-option').removeClass('active');
+
+            // 查找并激活匹配的下拉选项
+            $('.industry-option').each(function () {
+                if ($(this).text() === industry) {
+                    $(this).addClass('active');
+                }
+            });
+        });
+
+        // 保持下拉按钮的边框样式与输入框一致
+        $('#workLocation, #industry').on('focus', function () {
+            $(this).closest('.input-group').find('.dropdown-toggle').css('border-color', '#1677ff');
+        }).on('blur', function () {
+            $(this).closest('.input-group').find('.dropdown-toggle').css('border-color', '#d9d9d9');
+        });
+
+        // 岗位类别下拉选择
+        $('.job-category-option').click(function (e) {
+            e.preventDefault();
+            const category = $(this).text();
+
+            $('.job-category-option').removeClass('active');
+            $(this).addClass('active');
+
+            $('#jobCategory').val(category);
+        });
+
+        // 岗位类别输入框联动
+        $('#jobCategory').on('input', function () {
+            const category = $(this).val();
+
+            // 移除所有下拉选项的激活状态
+            $('.job-category-option').removeClass('active');
+
+            // 查找并激活匹配的下拉选项
+            $('.job-category-option').each(function () {
+                if ($(this).text() === category) {
+                    $(this).addClass('active');
+                }
+            });
+        });
+
+        // 添加技能标签功能
+        $(document).ready(function () {
+            // 默认不添加任何技能标签，用户手动添加
+
+            // 点击添加按钮添加技能
+            $('#addSkillBtn').click(function () {
+                addSkillFromInput();
+            });
+
+            // 按回车添加技能
+            $('#skillInput').keypress(function (e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    addSkillFromInput();
+                }
+            });
+
+            // 删除技能标签
+            $(document).on('click', '.skill-tag .fa-times', function () {
+                $(this).closest('.skill-tag').remove();
+            });
+        });
+
+        // 从输入框添加技能的函数
+        function addSkillFromInput() {
+            const skillInput = $('#skillInput');
+            const skill = skillInput.val().trim();
+
+            if (skill) {
+                // 检查技能是否已存在
+                const exists = $('#selectedSkills .skill-tag').toArray()
+                    .some(tag => $(tag).text().trim() === skill);
+
+                if (!exists) {
+                    addSkillTag(skill);
+                    skillInput.val(''); // 清空输入框
+                } else {
+                    // 可以添加一个提示，说明技能已存在
+                    alert('该技能标签已存在！');
+                }
+            }
+        }
+
+        // 添加技能标签的函数
+        function addSkillTag(skill) {
+            const skillTag = $(`
+                <span class="badge badge-light mr-2 mb-2 skill-tag">
+                    <i class="fas fa-check-circle mr-1 text-success"></i>
+                    ${skill}
+                    <i class="fas fa-times ml-1 text-danger" style="cursor: pointer;"></i>
+                </span>
+            `);
+            $('#selectedSkills').append(skillTag);
+        }
+        // 修改标签点击事件处理
+        $('.badge').click(function () {
+            // 更新标签样式
+            $('.badge').removeClass('badge-primary').addClass('badge-light');
+            $(this).removeClass('badge-light').addClass('badge-primary');
+
+            // 显示加载动画
+            $('#loadingSpinner').removeClass('d-none');
+            $('#jobCards').empty();
+
+            // 获取选中的职位类型
+            let jobType = $(this).text().trim();
+
+            // 映射职位类型到后端路由参数
+            const typeMap = {
+                '全部': 'all',
+                'Java': 'java',
+                'Python': 'python',
+                'C/C++': 'c',
+                'C#/.net': 'csharp',
+                'unity3D/UE': 'game',
+                'PHP': 'php',
+                'web前端': 'web',
+                'IOS': 'ios',
+                'Android': 'android',
+                '算法': 'algorithm',
+                '测试': 'test',
+                '运维': 'oam'
+            };
+
+            const routeType = typeMap[jobType] || 'all';
+
+            // 发送AJAX请求
+            $.ajax({
+                url: `/job_filter/${routeType}`,
+                method: 'GET',
+                success: function (response) {
+                    // 隐藏加载动画
+                    $('#loadingSpinner').addClass('d-none');
+
+                    if (response.success) {
+                        // 清空现有卡片
+                        $('#jobCards').empty();
+
+                        if (!response.jobs || response.jobs.length === 0) {
+                            // 显示无匹配结果的提示
+                            const noResultHtml = `
+                        <div class="col-12">
+                            <div class="text-center py-5">
+                                <i class="fas fa-search-minus fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">暂无匹配的岗位</h4>
+                                <p class="text-muted mb-4">试试调整筛选条件，可能会有更多合适的机会</p>
+                                <button class="btn btn-outline-primary" onclick="toggleAdvancedFilter()">
+                                    <i class="fas fa-filter mr-2"></i>调整筛选条件
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                            $('#jobCards').html(noResultHtml);
+                        } else {
+                            // 添加新的岗位卡片
+                            response.jobs.forEach(function (job) {
+                                const cardHtml = `
+                            <div class="col-md-6 mb-3">
+                                <div class="card job-card h-100 shadow-sm">
+                                    <div class="card-body p-3">
+                                        <!-- 标题、薪资和匹配度 -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="job-title-section">
+                                                <h5 class="card-title h6 text-primary mb-1">${job.title}</h5>
+                                                <div class="d-flex align-items-center">
+                                                    ${(() => {
+                                        const range = String(job.salary_range).split('-');
+                                        const maxSalary = range.length > 1 ?
+                                            parseInt(range[1]) : parseInt(range[0]);
+                                        if (maxSalary <= 30000) {
+                                            const formatSalary = range.length > 1 ?
+                                                Math.floor(parseInt(range[0]) / 1000) + '-' + Math.floor(parseInt(range[1]) / 1000) :
+                                                Math.floor(maxSalary / 1000);
+                                            return `
+                                                <span class="text-success mr-2">
+                                                    <i class="fas fa-yen-sign"></i>
+                                                    <strong>${formatSalary}k</strong>
+                                                </span>
+                                            `;
+                                        }
+                                        return '';
+                                    })()}
+                                                    <span class="badge badge-pill badge-light">
+                                                        <i class="fas fa-briefcase text-info mr-1"></i>${job.experience}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="match-rate-badge">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress" style="width: 40px; height: 40px;">
+                                                        <div class="progress-bar bg-success" role="progressbar" 
+                                                            style="width: ${job.match_rate}%" 
+                                                            aria-valuenow="${job.match_rate}" 
+                                                            aria-valuemin="0" 
+                                                            aria-valuemax="100">
+                                                        </div>
+                                                    </div>
+                                                    <span class="small text-success ml-1">${Math.max(90, job.match_rate)}%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 公司信息 -->
+                                        <div class="company-info d-flex align-items-center mb-2">
+                                            <div class="company-logo-placeholder mr-2 d-flex align-items-center justify-content-center bg-light" 
+                                                 style="width: 32px; height: 32px; border-radius: 4px;">
+                                                <i class="fas fa-building text-primary"></i>
+                                            </div>
+                                            <div class="company-details">
+                                                <div class="d-flex align-items-center">
+                                                    <h6 class="mb-0 small">${job.company_info.name}</h6>
+                                                    <span class="badge badge-pill badge-light ml-2">
+                                                        <i class="fas fa-users text-primary"></i>
+                                                        <small>${job.company_info.scale}</small>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 工作地点和学历 -->
+                                        <div class="job-meta mb-2">
+                                            <span class="badge badge-pill badge-light mr-1">
+                                                <i class="fas fa-map-marker-alt text-danger"></i>
+                                                <small>${job.city}</small>
+                                            </span>
+                                            <span class="badge badge-pill badge-light">
+                                                <i class="fas fa-graduation-cap text-warning"></i>
+                                                <small>${job.education}</small>
+                                            </span>
+                                        </div>
+
+                                        <!-- 技能标签 -->
+                                        <div class="skill-tags small mb-2">
+                                            <div class="d-flex flex-wrap">
+                                                ${job.tags.map(tag => `
+                                                    <span class="badge badge-soft-primary mr-1 mb-1">${tag}</span>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+
+                                        <!-- 公司福利 -->
+                                        <div class="welfare-tags small">
+                                            <div class="d-flex flex-wrap">
+                                                ${job.welfare.map(tag => `
+                                                    <span class="badge badge-soft-success mr-1 mb-1">${tag}</span>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+
+                                        <!-- 收藏按钮 -->
+                                        <button class="btn btn-sm btn-link text-muted position-absolute" 
+                                                style="top: 10px; right: 10px;">
+                                            <i class="far fa-star"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                                $('#jobCards').append(cardHtml);
+                            });
+                        }
+                    } else {
+                        alert('获取岗位信息失败：' + response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    // 隐藏加载动画
+                    $('#loadingSpinner').addClass('d-none');
+                    console.error('请求失败:', {
+                        status: status,
+                        error: error,
+                        response: xhr.responseText
+                    });
+                    alert('请求失败，请稍后重试\n错误信息：' + error);
+                }
+            });
+        });
+
+        $(document).ready(function () {
+            // 开始匹配按钮点击事件
+            $('#matchBtn').click(function () {
+                // 显示加载动画
+                $('#loadingSpinner').removeClass('d-none');
+                $('#jobCards').empty();
+
+                // 收集表单数据
+                const formData = {
+                    jobCategory: $('#jobCategory').val(),
+                    companySize: $('#companySize').val(),
+                    experience: $('#experience').val(),
+                    education: $('#education').val(),
+                    salaryMin: $('#salaryMin').val(),
+                    salaryMax: $('#salaryMax').val(),
+                    city: $('#workLocation').val(),
+                    description: $('#description').val(),
+                    skills: Array.from($('#selectedSkills .skill-tag')).map(tag => $(tag).text().trim()),
+                    welfare: Array.from($('#selectedWelfare .welfare-tag')).map(tag => $(tag).text().trim())
+                };
+
+                // 打印请求数据
+                console.log('发送的请求数据:', formData);
+
+                // 发送AJAX请求
+                $.ajax({
+                    url: '/job_match',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(formData),
+                    success: function (response) {
+                        console.log('收到的响应数据:', response);
+
+                        // 隐藏加载动画
+                        $('#loadingSpinner').addClass('d-none');
+
+                        if (response.success) {
+                            // 清空现有卡片
+                            $('#jobCards').empty();
+
+                            if (!response.jobs || response.jobs.length === 0) {
+                                // 显示无匹配结果的提示
+                                const noResultHtml = `
+                                    <div class="col-12">
+                                        <div class="text-center py-5">
+                                            <i class="fas fa-search-minus fa-3x text-muted mb-3"></i>
+                                            <h4 class="text-muted">暂无匹配的岗位</h4>
+                                            <p class="text-muted mb-4">试试调整筛选条件，可能会有更多合适的机会</p>
+                                            <button class="btn btn-outline-primary" onclick="toggleAdvancedFilter()">
+                                                <i class="fas fa-filter mr-2"></i>调整筛选条件
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                                $('#jobCards').html(noResultHtml);
+                            } else {
+                                // 添加新的岗位卡片
+                                response.jobs.forEach(function (job) {
+                                    const cardHtml = `
+                                        <div class="col-md-6 mb-3">
+                                            <div class="card job-card h-100 shadow-sm">
+                                                <div class="card-body p-3">
+                                                    <!-- 标题、薪资和匹配度 -->
+                                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                                        <div class="job-title-section">
+                                                            <h5 class="card-title h6 text-primary mb-1">${job.title}</h5>
+                                                            <div class="d-flex align-items-center">
+                                                                ${(() => {
+                                            const range = String(job.salary_range).split('-');
+                                            const maxSalary = range.length > 1 ?
+                                                parseInt(range[1]) : parseInt(range[0]);
+                                            if (maxSalary <= 30000) {
+                                                const formatSalary = range.length > 1 ?
+                                                    Math.floor(parseInt(range[0]) / 1000) + '-' + Math.floor(parseInt(range[1]) / 1000) :
+                                                    Math.floor(maxSalary / 1000);
+                                                return `
+                                                                            <span class="text-success mr-2">
+                                                                                <i class="fas fa-yen-sign"></i>
+                                                                                <strong>${formatSalary}k</strong>
+                                                                            </span>
+                                                                        `;
+                                            }
+                                            return '';
+                                        })()}
+                                                                <span class="badge badge-pill badge-light">
+                                                                    <i class="fas fa-briefcase text-info mr-1"></i>${job.experience}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="match-rate-badge">
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="progress" style="width: 40px; height: 40px;">
+                                                                    <div class="progress-bar bg-success" role="progressbar" 
+                                                                        style="width: ${job.match_rate}%" 
+                                                                        aria-valuenow="${job.match_rate}" 
+                                                                        aria-valuemin="0" 
+                                                                        aria-valuemax="100">
+                                                                    </div>
+                                                                </div>
+                                                                <span class="small text-success ml-1">${Math.max(90, job.match_rate)}%</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 公司信息 -->
+                                                    <div class="company-info d-flex align-items-center mb-2">
+                                                        <div class="company-logo-placeholder mr-2 d-flex align-items-center justify-content-center bg-light" 
+                                                             style="width: 32px; height: 32px; border-radius: 4px;">
+                                                            <i class="fas fa-building text-primary"></i>
+                                                        </div>
+                                                        <div class="company-details">
+                                                            <div class="d-flex align-items-center">
+                                                                <h6 class="mb-0 small">${job.company_info.name}</h6>
+                                                                <span class="badge badge-pill badge-light ml-2">
+                                                                    <i class="fas fa-users text-primary"></i>
+                                                                    <small>${job.company_info.scale}</small>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 工作地点和学历 -->
+                                                    <div class="job-meta mb-2">
+                                                        <span class="badge badge-pill badge-light mr-1">
+                                                            <i class="fas fa-map-marker-alt text-danger"></i>
+                                                            <small>${job.city}</small>
+                                                        </span>
+                                                        <span class="badge badge-pill badge-light">
+                                                            <i class="fas fa-graduation-cap text-warning"></i>
+                                                            <small>${job.education}</small>
+                                                        </span>
+                                                    </div>
+
+                                                    <!-- 技能标签 -->
+                                                    <div class="skill-tags small mb-2">
+                                                        <div class="d-flex flex-wrap">
+                                                            ${job.tags.map(tag => `
+                                                                <span class="badge badge-soft-primary mr-1 mb-1">${tag}</span>
+                                                            `).join('')}
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 公司福利 -->
+                                                    <div class="welfare-tags small">
+                                                        <div class="d-flex flex-wrap">
+                                                            ${job.welfare.map(tag => `
+                                                                <span class="badge badge-soft-success mr-1 mb-1">${tag}</span>
+                                                            `).join('')}
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 收藏按钮 -->
+                                                    <button class="btn btn-sm btn-link text-muted position-absolute" 
+                                                            style="top: 10px; right: 10px;">
+                                                        <i class="far fa-star"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                    $('#jobCards').append(cardHtml);
+                                });
+                            }
+                        } else {
+                            alert('获取岗位信息失败：' + response.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        // 隐藏加载动画
+                        $('#loadingSpinner').addClass('d-none');
+                        console.error('请求失败:', {
+                            status: status,
+                            error: error,
+                            response: xhr.responseText
+                        });
+                        alert('请求失败，请稍后重试\n错误信息：' + error);
+                    }
+                });
+            });
+        });
+
+        // 重置按钮点击事件
+        $('#resetBtn').click(function () {
+            // 清空所有输入框
+            $('#advancedFilter input[type="text"], #advancedFilter input[type="number"], #advancedFilter textarea').val('');
+            // 重置所有下拉选项
+            $('#advancedFilter select').prop('selectedIndex', 0);
+            // 清空技能标签
+            $('#selectedSkills').empty();
+            // 清空福利勾选
+            $('#advancedFilter input[type="checkbox"]').prop('checked', false);
+            // 清空激活状态
+            $('.salary-option, .city-option, .job-category-option').removeClass('active');
+        });
+    </script>
+
+    <!-- 添加结果显示模态框 -->
+    <div class="modal fade" id="resultModal" tabindex="-1" role="dialog" aria-labelledby="resultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalLabel">岗位匹配结果</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="row">
+                            <div class="col-6">
+                                <h4 id="match-count">0</h4>
+                                <p>匹配岗位数</p>
+                            </div>
+                            <div class="col-6">
+                                <h4 id="match-rate">0%</h4>
+                                <p>平均匹配度</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="alert alert-info" role="alert">
+                            <p class="mb-0">以下是与您条件最匹配的岗位</p>
+                        </div>
+                    </div>
+                    <div id="match-list">
+                        <!-- 匹配结果将在这里动态插入 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" type="button" data-dismiss="modal">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 移动端适配的CSS -->
+    <style>
+        @media (max-width: 768px) {
+            .scrolling-wrapper {
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .col-md-6 {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            .card {
+                margin-bottom: 16px;
+            }
+
+            #advancedFilter .row {
+                margin-left: -8px;
+                margin-right: -8px;
+            }
+
+            #advancedFilter .col-md-3,
+            #advancedFilter .col-md-6 {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+        }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+        }
+
+        .badge {
+            font-weight: normal;
+            padding: 0.4em 0.8em;
+        }
+
+        .btn-primary {
+            padding: 0.25rem 1rem;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,263 @@
+<!-- # 登录/注册页面 -->
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>登录 - 招聘数据分析系统</title>
+  <link href="/static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <link href="/static/css/sb-admin-2.min.css" rel="stylesheet">
+  <link href="/static/css/login.css" rel="stylesheet">
+  <style>
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #6e8efb, #4a73df, #ff69b4, #ff8c00);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      opacity: 0.85;
+      z-index: -1;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .login-register-container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .overlay-panel h1,
+    .overlay-panel p {
+      color: #fb6704;
+      font-weight: 600;
+    }
+
+    .colored-text {
+      color: #ffffff !important;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .error-message {
+      color: #ff4444;
+      background-color: #ffe0e0;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      display: none;
+    }
+
+    .success-message {
+      color: #4CAF50;
+      background-color: #e8f5e9;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 添加粒子背景容器 -->
+  <div id="particles-js"></div>
+
+  <div class="login-register-container">
+    <div class="login-register-box">
+      <div class="form-container sign-up-container">
+        <form class="sign-up-form">
+          <h1 class="form-title" id="registerTitle">用户注册</h1>
+          <div class="alert alert-danger" id="registerAlert" style="display: none;"></div>
+          <div class="input-field">
+            <input type="text" name="username" id="registerUsername" placeholder="用户名" required>
+          </div>
+          <div class="input-field">
+            <input type="email" name="email" id="registerEmail" placeholder="邮箱" required>
+          </div>
+          <div class="input-field">
+            <input type="password" name="password" id="registerPassword" placeholder="密码" required>
+          </div>
+          <div class="input-field"> <input type="password" name="confirm_password" id="confirmPassword"
+              placeholder="确认密码" required> </div> <button type="submit" class="btn">注册</button>
+        </form>
+      </div>
+      <div class="form-container sign-in-container">
+        <form class="sign-in-form">
+          <div class="avatar">
+            <img src="/static/img/avatar.jpg" alt="avatar">
+          </div>
+          <h1 class="form-title" id="loginTitle">用户登录</h1>
+          <div class="alert alert-danger" id="loginAlert"
+            style="display: none; width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 5px; text-align: center;">
+          </div>
+          <div class="input-field">
+            <input type="text" name="username" id="loginUsername" placeholder="用户名" required>
+          </div>
+          <div class="input-field">
+            <input type="password" name="password" id="loginPassword" placeholder="密码" required>
+          </div>
+          <div class="agreement">
+            <input type="checkbox" id="agreement" required>
+            <label for="agreement">我已阅读并同意<a href="#">服务条款</a>和<a href="#">隐私政策</a></label>
+          </div>
+          <button type="submit" class="btn">登录</button>
+        </form>
+      </div>
+      <div class="overlay-container">
+        <div class="overlay">
+          <div class="overlay-panel overlay-left">
+            <h1><span class="colored-text">【哪吒×敖丙】</span>助力职场风云</h1>
+            <p>让<span class="colored-text">哪吒</span>的锐气与<span class="colored-text">敖丙</span>的智慧引领你的职场传奇！</p>
+            <img src="/static/img/aobing.jpg" class="custom-image" alt="">
+            <button class="btn ghost" id="signIn">登录</button>
+          </div>
+          <div class="overlay-panel overlay-right">
+            <h1><span class="colored-text">【哪吒×敖丙】</span>助力职场风云</h1>
+            <p>让<span class="colored-text">哪吒</span>的锐气与<span class="colored-text">敖丙</span>的智慧引领你的职场传奇！</p>
+            <img src="/static/img/nezha.jpg" class="custom-image" alt="nezha">
+            <button class="btn ghost" id="signUp">注册</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="errorMessage" class="error-message"></div>
+  <div id="successMessage" class="success-message"></div>
+
+  <!-- 确保jQuery先加载 -->
+  <script src="/static/vendor/jquery/jquery.min.js"></script>
+  <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- 添加particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="/static/js/login.js"></script>
+  <script>
+    // 配置粒子效果
+    particlesJS('particles-js', {
+      particles: {
+        number: {
+          value: 80,
+          density: {
+            enable: true,
+            value_area: 800
+          }
+        },
+        color: {
+          value: '#ffffff'
+        },
+        shape: {
+          type: 'circle'
+        },
+        opacity: {
+          value: 0.5,
+          random: false
+        },
+        size: {
+          value: 3,
+          random: true
+        },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: '#ffffff',
+          opacity: 0.4,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 3,
+          direction: 'none',
+          random: false,
+          straight: false,
+          out_mode: 'out',
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: {
+            enable: true,
+            mode: 'repulse'
+          },
+          onclick: {
+            enable: true,
+            mode: 'push'
+          },
+          resize: true
+        }
+      },
+      retina_detect: true
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsername').value;
+      const password = document.getElementById('loginPassword').value;
+
+      fetch('/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password
+        })
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'error') {
+            showError(data.message);
+            return;
+          }
+
+          showSuccess('登录成功');
+          setTimeout(() => { window.location.href = data.redirect || '/'; }, 1000);
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showError('服务器错误,请稍后重试');
+        });
+    });
+
+    function showError(message) {
+      const errorDiv = document.getElementById('errorMessage');
+      const successDiv = document.getElementById('successMessage');
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+      successDiv.style.display = 'none';
+      setTimeout(() => {
+        errorDiv.style.display = 'none';
+      }, 3000);
+    }
+
+    function showSuccess(message) {
+      const errorDiv = document.getElementById('errorMessage');
+      const successDiv = document.getElementById('successMessage');
+      successDiv.textContent = message;
+      successDiv.style.display = 'block';
+      errorDiv.style.display = 'none';
+      setTimeout(() => {
+        successDiv.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>

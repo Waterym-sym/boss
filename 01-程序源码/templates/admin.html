@@ -1,0 +1,729 @@
+<!-- # 管理员面板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Boss直聘招聘数据分析系统 - 管理员面板">
+  <meta name="author" content="管理员">
+  <title>Boss直聘招聘数据分析系统 - 管理员面板</title>
+  <!-- 引入样式 -->
+  <link href="/static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+  <link href="/static/css/sb-admin-2.min.css" rel="stylesheet">
+  <link href="/static/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+  <style>
+    .model-card {
+      transition: all 0.3s;
+    }
+
+    .model-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+
+    .performance-indicator {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body id="page-top">
+  <!-- Page Wrapper -->
+  <div id="wrapper">
+    <!-- 侧边栏 -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+      <!-- 侧边栏标题 -->
+      <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/admin.html">
+        <div class="sidebar-brand-icon rotate-n-15">
+          <i class="fas fa-laugh-wink"></i>
+        </div>
+        <div class="sidebar-brand-text mx-3">管理员面板</div>
+      </a>
+
+      <!-- 分隔线 -->
+      <hr class="sidebar-divider my-0">
+
+      <!-- 仪表盘 -->
+      <li class="nav-item active">
+        <a class="nav-link" href="/admin.html">
+          <i class="fas fa-fw fa-tachometer-alt"></i>
+          <span>仪表盘</span>
+        </a>
+      </li>
+
+      <!-- 分隔线 -->
+      <hr class="sidebar-divider">
+
+      <!-- 模型管理标题 -->
+      <div class="sidebar-heading">
+        模型管理
+      </div>
+
+      <!-- 岗位分类模型 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseJobClassifier" aria-expanded="true"
+          aria-controls="collapseJobClassifier">
+          <i class="fas fa-fw fa-cog"></i>
+          <span>岗位分类模型</span>
+        </a>
+        <div id="collapseJobClassifier" class="collapse" aria-labelledby="headingJobClassifier"
+          data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">岗位分类操作:</h6>
+            <a class="collapse-item" href="#" onclick="showTab('job-classifier-train')">训练模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('job-classifier-test')">测试模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('job-classifier-stats')">模型统计</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- 薪资预测模型 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseSalaryPredictor" aria-expanded="true"
+          aria-controls="collapseSalaryPredictor">
+          <i class="fas fa-fw fa-dollar-sign"></i>
+          <span>薪资预测模型</span>
+        </a>
+        <div id="collapseSalaryPredictor" class="collapse" aria-labelledby="headingSalaryPredictor"
+          data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">薪资预测操作:</h6>
+            <a class="collapse-item" href="#" onclick="showTab('salary-predictor-train')">训练模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('salary-predictor-test')">测试模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('salary-predictor-stats')">模型统计</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- 面试通过率预测模型 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseInterviewPredictor"
+          aria-expanded="true" aria-controls="collapseInterviewPredictor">
+          <i class="fas fa-fw fa-user-check"></i>
+          <span>面试通过率预测</span>
+        </a>
+        <div id="collapseInterviewPredictor" class="collapse" aria-labelledby="headingInterviewPredictor"
+          data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">面试预测操作:</h6>
+            <a class="collapse-item" href="#" onclick="showTab('interview-predictor-train')">训练模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('interview-predictor-test')">测试模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('interview-predictor-stats')">模型统计</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- 岗位推荐系统 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseJobRecommender" aria-expanded="true"
+          aria-controls="collapseJobRecommender">
+          <i class="fas fa-fw fa-thumbs-up"></i>
+          <span>岗位推荐系统</span>
+        </a>
+        <div id="collapseJobRecommender" class="collapse" aria-labelledby="headingJobRecommender"
+          data-parent="#accordionSidebar">
+          <div class="bg-white py-2 collapse-inner rounded">
+            <h6 class="collapse-header">推荐系统操作:</h6>
+            <a class="collapse-item" href="#" onclick="showTab('job-recommender-train')">训练模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('job-recommender-test')">测试模型</a>
+            <a class="collapse-item" href="#" onclick="showTab('job-recommender-stats')">模型统计</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- 分隔线 -->
+      <hr class="sidebar-divider">
+
+      <!-- 数据管理标题 -->
+      <div class="sidebar-heading">
+        数据管理
+      </div>
+
+      <!-- 数据爬取 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" onclick="showTab('data-crawler')">
+          <i class="fas fa-fw fa-spider"></i>
+          <span>数据爬取</span>
+        </a>
+      </li>
+
+      <!-- 数据清洗 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" onclick="showTab('data-cleaning')">
+          <i class="fas fa-fw fa-broom"></i>
+          <span>数据清洗</span>
+        </a>
+      </li>
+
+      <!-- 数据导出 -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" onclick="showTab('data-export')">
+          <i class="fas fa-fw fa-file-export"></i>
+          <span>数据导出</span>
+        </a>
+      </li>
+
+      <!-- 分隔线 -->
+      <hr class="sidebar-divider d-none d-md-block">
+
+      <!-- 侧边栏切换按钮 -->
+      <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+      </div>
+    </ul>
+    <!-- 侧边栏结束 -->
+
+    <!-- 内容包装器 -->
+    <div id="content-wrapper" class="d-flex flex-column">
+      <!-- 主要内容 -->
+      <div id="content">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+          <!-- 侧边栏切换按钮 -->
+          <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+            <i class="fa fa-bars"></i>
+          </button>
+
+          <!-- 顶部导航栏标题 -->
+          <h1 class="h3 mb-0 text-gray-800">Boss直聘招聘数据分析系统 - 管理员面板</h1>
+
+          <!-- 顶部导航栏右侧 -->
+          <ul class="navbar-nav ml-auto">
+            <div class="topbar-divider d-none d-sm-block"></div>
+
+            <!-- 用户信息 -->
+            <li class="nav-item dropdown no-arrow">
+              <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <span class="mr-2 d-none d-lg-inline text-gray-600 small">管理员</span>
+                <img class="img-profile rounded-circle" src="/static/img/undraw_profile.svg">
+              </a>
+              <!-- 下拉菜单 -->
+              <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                  个人资料
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                  个人资料
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
+                  设置
+                </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                  <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                  退出
+                </a>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <!-- 顶部导航栏结束 -->
+
+        <!-- 页面内容 -->
+        <div class="container-fluid">
+          <!-- 仪表盘内容 -->
+          <div id="dashboard-content" class="tab-content">
+            <!-- 页面标题 -->
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+              <h1 class="h3 mb-0 text-gray-800">仪表盘</h1>
+              <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                <i class="fas fa-download fa-sm text-white-50"></i> 生成报告
+              </a>
+            </div>
+
+            <!-- 内容行 - 模型性能卡片 -->
+            <div class="row">
+              <!-- 岗位分类模型卡片 -->
+              <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2 model-card">
+                  <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                      <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                          岗位分类模型准确率</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                          <span id="job-classifier-accuracy" class="performance-indicator">85%</span>
+                        </div>
+                      </div>
+                      <div class="col-auto">
+                        <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 薪资预测模型卡片 -->
+              <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2 model-card">
+                  <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                      <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                          薪资预测误差率</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                          <span id="salary-predictor-error" class="performance-indicator">15%</span>
+                        </div>
+                      </div>
+                      <div class="col-auto">
+                        <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 面试通过率预测模型卡片 -->
+              <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2 model-card">
+                  <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                      <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                          面试预测准确率</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                          <span id="interview-predictor-accuracy" class="performance-indicator">80%</span>
+                        </div>
+                      </div>
+                      <div class="col-auto">
+                        <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 岗位推荐系统卡片 -->
+              <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2 model-card">
+                  <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                      <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                          推荐系统满意度</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                          <span id="job-recommender-satisfaction" class="performance-indicator">90%</span>
+                        </div>
+                      </div>
+                      <div class="col-auto">
+                        <i class="fas fa-thumbs-up fa-2x text-gray-300"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 内容行 - 图表 -->
+            <div class="row">
+              <!-- 模型性能趋势图 -->
+              <div class="col-xl-8 col-lg-7">
+                <div class="card shadow mb-4">
+                  <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">模型性能趋势</h6>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-area">
+                      <canvas id="modelPerformanceChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 模型使用分布图 -->
+              <div class="col-xl-4 col-lg-5">
+                <div class="card shadow mb-4">
+                  <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">模型使用分布</h6>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-pie pt-4 pb-2">
+                      <canvas id="modelUsageChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 内容行 - 数据统计 -->
+            <div class="row">
+              <!-- 数据统计表 -->
+              <div class="col-12">
+                <div class="card shadow mb-4">
+                  <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">数据统计</h6>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                          <tr>
+                            <th>数据类型</th>
+                            <th>总数量</th>
+                            <th>今日新增</th>
+                            <th>本周新增</th>
+                            <th>本月新增</th>
+                            <th>上次更新</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>招聘岗位数据</td>
+                            <td>10,000</td>
+                            <td>120</td>
+                            <td>850</td>
+                            <td>3,200</td>
+                            <td>2023-05-10 08:30</td>
+                          </tr>
+                          <tr>
+                            <td>用户数据</td>
+                            <td>500</td>
+                            <td>15</td>
+                            <td>85</td>
+                            <td>320</td>
+                            <td>2023-05-10 09:15</td>
+                          </tr>
+                          <tr>
+                            <td>企业数据</td>
+                            <td>800</td>
+                            <td>8</td>
+                            <td>45</td>
+                            <td>180</td>
+                            <td>2023-05-10 10:00</td>
+                          </tr>
+                          <tr>
+                            <td>模型训练数据</td>
+                            <td>8,000</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>8,000</td>
+                            <td>2023-05-01 14:30</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 其他标签页内容 - 这里只显示部分，其余可以按需添加 -->
+          <div id="job-classifier-train" class="tab-content" style="display: none;">
+            <h2>岗位分类模型训练</h2>
+            <div class="card shadow mb-4">
+              <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">训练参数设置</h6>
+              </div>
+              <div class="card-body">
+                <form id="job-classifier-train-form">
+                  <div class="form-group">
+                    <label for="training-data">训练数据选择</label>
+                    <select class="form-control" id="training-data">
+                      <option value="all">全部数据</option>
+                      <option value="recent">最近一个月数据</option>
+                      <option value="custom">自定义数据集</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="model-type">模型类型</label>
+                    <select class="form-control" id="model-type">
+                      <option value="rf">随机森林</option>
+                      <option value="svm">支持向量机</option>
+                      <option value="bert">BERT</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="test-size">测试集比例</label>
+                    <input type="range" class="form-control-range" id="test-size" min="0.1" max="0.5" step="0.05"
+                      value="0.2">
+                    <small class="form-text text-muted">当前值: <span id="test-size-value">0.2</span></small>
+                  </div>
+                  <button type="submit" class="btn btn-primary">开始训练</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- 数据爬取标签页 -->
+          <div id="data-crawler" class="tab-content" style="display: none;">
+            <h2>数据爬取管理</h2>
+            <div class="card shadow mb-4">
+              <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">爬取任务设置</h6>
+              </div>
+              <div class="card-body">
+                <form id="crawler-form">
+                  <div class="form-group">
+                    <label for="job-keywords">职位关键词</label>
+                    <input type="text" class="form-control" id="job-keywords" placeholder="例如: Java开发,Python工程师,数据分析师">
+                  </div>
+                  <div class="form-group">
+                    <label for="cities">城市选择</label>
+                    <select class="form-control" id="cities" multiple>
+                      <option value="北京">北京</option>
+                      <option value="上海">上海</option>
+                      <option value="广州">广州</option>
+                      <option value="深圳">深圳</option>
+                      <option value="杭州">杭州</option>
+                      <option value="成都">成都</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="page-limit">爬取页数</label>
+                    <input type="number" class="form-control" id="page-limit" min="1" max="100" value="10">
+                  </div>
+                  <div class="form-group">
+                    <label for="crawl-interval">爬取间隔(秒)</label>
+                    <input type="number" class="form-control" id="crawl-interval" min="1" max="60" value="5">
+                  </div>
+                  <button type="submit" class="btn btn-primary">开始爬取</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 页面内容结束 -->
+      </div>
+      <!-- 主要内容结束 -->
+
+      <!-- 页脚 -->
+      <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+          <div class="copyright text-center my-auto">
+            <span>Copyright &copy; Boss直聘招聘数据分析系统 2023</span>
+          </div>
+        </div>
+      </footer>
+      <!-- 页脚结束 -->
+    </div>
+    <!-- 内容包装器结束 -->
+  </div>
+  <!-- 页面包装器结束 -->
+
+  <!-- 回到顶部按钮 -->
+  <a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+  </a>
+
+  <!-- 退出模态框 -->
+  <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">确定要退出吗？</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="modal-body">选择"退出"以结束当前会话。</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-dismiss="modal">取消</button>
+          <a class="btn btn-primary" href="/logout">退出</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入脚本 -->
+  <script src="/static/vendor/jquery/jquery.min.js"></script>
+  <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="/static/js/sb-admin-2.min.js"></script>
+  <script src="/static/vendor/chart.js/Chart.min.js"></script>
+  <script src="/static/vendor/datatables/jquery.dataTables.min.js"></script>
+  <script src="/static/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+  <!-- 页面特定脚本 -->
+  <script>
+    // 初始化DataTable
+    $(document).ready(function () {
+      $('#dataTable').DataTable();
+
+      // 测试大小滑块值显示
+      $('#test-size').on('input', function () {
+        $('#test-size-value').text($(this).val());
+      });
+
+      // 模型性能趋势图
+      var ctx = document.getElementById("modelPerformanceChart");
+      var myLineChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ["1月", "2月", "3月", "4月", "5月"],
+          datasets: [{
+            label: "岗位分类准确率",
+            lineTension: 0.3,
+            backgroundColor: "rgba(78, 115, 223, 0.05)",
+            borderColor: "rgba(78, 115, 223, 1)",
+            pointRadius: 3,
+            pointBackgroundColor: "rgba(78, 115, 223, 1)",
+            pointBorderColor: "rgba(78, 115, 223, 1)",
+            pointHoverRadius: 3,
+            pointHoverBackgroundColor: "rgba(78, 115, 223, 1)",
+            pointHoverBorderColor: "rgba(78, 115, 223, 1)",
+            pointHitRadius: 10,
+            pointBorderWidth: 2,
+            data: [80, 82, 83, 84, 85],
+          }, {
+            label: "薪资预测误差率",
+            lineTension: 0.3,
+            backgroundColor: "rgba(28, 200, 138, 0.05)",
+            borderColor: "rgba(28, 200, 138, 1)",
+            pointRadius: 3,
+            pointBackgroundColor: "rgba(28, 200, 138, 1)",
+            pointBorderColor: "rgba(28, 200, 138, 1)",
+            pointHoverRadius: 3,
+            pointHoverBackgroundColor: "rgba(28, 200, 138, 1)",
+            pointHoverBorderColor: "rgba(28, 200, 138, 1)",
+            pointHitRadius: 10,
+            pointBorderWidth: 2,
+            data: [20, 19, 18, 16, 15],
+          }, {
+            label: "面试预测准确率",
+            lineTension: 0.3,
+            backgroundColor: "rgba(54, 185, 204, 0.05)",
+            borderColor: "rgba(54, 185, 204, 1)",
+            pointRadius: 3,
+            pointBackgroundColor: "rgba(54, 185, 204, 1)",
+            pointBorderColor: "rgba(54, 185, 204, 1)",
+            pointHoverRadius: 3,
+            pointHoverBackgroundColor: "rgba(54, 185, 204, 1)",
+            pointHoverBorderColor: "rgba(54, 185, 204, 1)",
+            pointHitRadius: 10,
+            pointBorderWidth: 2,
+            data: [75, 76, 78, 79, 80],
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          layout: {
+            padding: {
+              left: 10,
+              right: 25,
+              top: 25,
+              bottom: 0
+            }
+          },
+          scales: {
+            xAxes: [{
+              time: {
+                unit: 'date'
+              },
+              gridLines: {
+                display: false,
+                drawBorder: false
+              },
+              ticks: {
+                maxTicksLimit: 7
+              }
+            }],
+            yAxes: [{
+              ticks: {
+                maxTicksLimit: 5,
+                padding: 10,
+                callback: function (value, index, values) {
+                  return value + '%';
+                }
+              },
+              gridLines: {
+                color: "rgb(234, 236, 244)",
+                zeroLineColor: "rgb(234, 236, 244)",
+                drawBorder: false,
+                borderDash: [2],
+                zeroLineBorderDash: [2]
+              }
+            }],
+          },
+          legend: {
+            display: true
+          },
+          tooltips: {
+            backgroundColor: "rgb(255,255,255)",
+            bodyFontColor: "#858796",
+            titleMarginBottom: 10,
+            titleFontColor: '#6e707e',
+            titleFontSize: 14,
+            borderColor: '#dddfeb',
+            borderWidth: 1,
+            xPadding: 15,
+            yPadding: 15,
+            displayColors: false,
+            intersect: false,
+            mode: 'index',
+            caretPadding: 10,
+            callbacks: {
+              label: function (tooltipItem, chart) {
+                var datasetLabel = chart.datasets[tooltipItem.datasetIndex].label || '';
+                return datasetLabel + ': ' + tooltipItem.yLabel + '%';
+              }
+            }
+          }
+        }
+      });
+
+      // 模型使用分布图
+      var ctx2 = document.getElementById("modelUsageChart");
+      var myPieChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ["岗位分类", "薪资预测", "面试预测", "岗位推荐"],
+          datasets: [{
+            data: [40, 30, 15, 15],
+            backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e'],
+            hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf', '#dda20a'],
+            hoverBorderColor: "rgba(234, 236, 244, 1)",
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          tooltips: {
+            backgroundColor: "rgb(255,255,255)",
+            bodyFontColor: "#858796",
+            borderColor: '#dddfeb',
+            borderWidth: 1,
+            xPadding: 15,
+            yPadding: 15,
+            displayColors: false,
+            caretPadding: 10,
+          },
+          legend: {
+            display: true
+          },
+          cutoutPercentage: 80,
+        },
+      });
+    });
+
+    // 标签页切换函数
+    function showTab(tabId) {
+      // 隐藏所有标签页
+      $('.tab-content').hide();
+      // 显示选定的标签页
+      $('#' + tabId).show();
+    }
+
+    // 表单提交处理
+    $('#job-classifier-train-form').submit(function (e) {
+      e.preventDefault();
+      alert('开始训练岗位分类模型...');
+      // 这里添加AJAX请求代码，调用后端API
+    });
+
+    $('#crawler-form').submit(function (e) {
+      e.preventDefault();
+      alert('开始爬取数据...');
+      // 这里添加AJAX请求代码，调用后端API
+    });
+  </script>
+</body>
+
+</html>

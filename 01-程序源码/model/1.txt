@@ -1,0 +1,39 @@
+CLASS ModelEnsemble
+    FUNCTION __init__(models, weights)
+        self.models = models  # [rf, lr, textcnn]
+        self.weights = weights  # [0.45, 0.30, 0.25]
+        self.stacking_classifier = LogisticRegression()  # 元学习器
+
+    FUNCTION predict(X)
+        # 加权投票: sum(w_i * p_i)
+        predictions = []
+        probs = []
+        FOR model IN self.models
+            pred = model.predict(X)
+            prob = model.predict_proba(X)
+            predictions.append(pred)
+            probs.append(prob)
+        weighted_pred = sum([w * p FOR w, p IN zip(self.weights, probs)])
+
+        # Stacking 当置信度 < 0.75
+        IF max(weighted_pred) < 0.75
+            # 拼接 TF-IDF 和模型概率 (384 维)
+            meta_features = Concat(X_tfidf, probs)
+            final_pred = self.stacking_classifier.predict(meta_features)
+        ELSE
+            final_pred = argmax(weighted_pred, axis=1)
+
+        RETURN final_pred
+
+            FUNCTION train_stacking(X_train, y_train)
+        # 训练基模型
+        FOR model IN self.models
+            model.fit(X_train, y_train)
+        # 生成元特征
+        meta_features = Concat([model.predict_proba(X_train) FOR model IN self.models])
+        self.stacking_classifier.fit(meta_features, y_train)
+
+    FUNCTION compute_feature_interaction(X)
+        # Hadamard 乘积: f_i ⊙ f_j
+        interaction = Hadamard(X_tfidf, X_decision_paths)
+        RETURN interaction

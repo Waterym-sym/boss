@@ -1,0 +1,1544 @@
+<!-- # 薪资推测页面 -->
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+
+    <title>薪资预测 - 招聘数据分析系统</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="/static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="/static/css/sb-admin-2.min.css" rel="stylesheet">
+    <script src="/static/js/echarts.min.js"></script>
+    <!-- 添加ECharts扩展 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-stat@latest/dist/ecStat.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/extension/dataTool.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery-resize/1.1/jquery.ba-resize.js"></script>
+    <script src="https://cdn.bootcss.com/jquery-resize/1.1/jquery.ba-resize.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        /* 标题和时间栏样式 */
+        .page-header {
+            background: #fff;
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .date-display {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+
+        .date-display i {
+            color: #1677ff;
+            margin-right: 6px;
+        }
+
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-container .select2-selection--single {
+            height: calc(1.5em + 0.75rem + 2px);
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: calc(1.5em + 0.75rem);
+            padding-left: 0.75rem;
+            color: #6e707e;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: calc(1.5em + 0.75rem);
+        }
+
+        .select2-container--default .select2-search--dropdown .select2-search__field {
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+        }
+
+        .select2-dropdown {
+            border: 1px solid #d1d3e2;
+            border-radius: 0.35rem;
+        }
+
+        .select2-container--default .select2-results__option--highlighted[aria-selected] {
+            background-color: #4e73df;
+        }
+
+        .select2-container.is-invalid .select2-selection {
+            border-color: #e74a3b;
+        }
+
+        .select2-container.is-invalid+.invalid-feedback {
+            display: block;
+        }
+    </style>
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">KOISHI <sup>数据平台</sup></div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item active">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>首页</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                POPULAR JOBS
+            </div>
+
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+                    aria-expanded="true" aria-controls="collapseTwo">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>开发岗</span>
+                </a>
+                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Development</h6>
+                        <a class="collapse-item" href="java.html">Java</a>
+                        <a class="collapse-item" href="python.html">Python</a>
+                        <a class="collapse-item" href="c.html">C/C++</a>
+                        <a class="collapse-item" href="c23.html">C#/.net</a>
+                        <a class="collapse-item" href="u3d-ue.html">unity3D/UE</a>
+                        <a class="collapse-item" href="php.html">PHP</a>
+                        <a class="collapse-item" href="web.html">web前端</a>
+                        <a class="collapse-item" href="ios.html">IOS</a>
+                        <a class="collapse-item" href="android.html">Android</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Utilities Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                    aria-expanded="true" aria-controls="collapseUtilities">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>非开发岗</span>
+                </a>
+                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Non-development</h6>
+                        <a class="collapse-item" href="algorithm.html">算法工程师</a>
+                        <a class="collapse-item" href="test.html">测试工程师</a>
+                        <a class="collapse-item" href="oam.html">运维工程师</a>
+                    </div>
+                </div>
+            </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                DATA ANALYSIS
+            </div>
+
+            <!-- Nav Item - Pages Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                    aria-expanded="true" aria-controls="collapsePages">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>分析</span>
+                </a>
+                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Tools</h6>
+                        <a class="collapse-item" href="salary-speculate.html">薪资预测</a>
+                        <a class="collapse-item" href="job-speculate.html">岗位分类与匹配</a>
+                    </div>
+                </div>
+            </li>
+
+            {# <!-- Nav Item - Charts -->#}
+            {# <li class="nav-item">#}
+                {# <a class="nav-link" href="charts.html">#}
+                    {# <i class="fas fa-fw fa-chart-area"></i>#}
+                    {# <span>图表</span></a>#}
+                {# </li>#}
+            {##}
+            {# <!-- Nav Item - Tables -->#}
+            {# <li class="nav-item">#}
+                {# <a class="nav-link" href="tables.html">#}
+                    {# <i class="fas fa-fw fa-table"></i>#}
+                    {# <span>数据表</span></a>#}
+                {# </li>#}
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+            <!-- Sidebar Message -->
+
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <!-- 标题和时间栏 -->
+                    <div class="page-header d-flex justify-content-between align-items-center w-100">
+                        <h1 class="page-title">薪资预测</h1>
+                        <div class="d-flex align-items-center">
+
+                            <div class="date-display">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span id="currentDate"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topbar Search -->
+                    {# <form#} {#
+                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        #}
+                        {# <div class="input-group">#}
+                            {# <input type="text" class="form-control bg-light border-0 small" placeholder="搜索关键字..." #}
+                                {# aria-label="Search" aria-describedby="basic-addon2">#}
+                            {# <div class="input-group-append">#}
+                                {# <button class="btn btn-primary" type="button">#}
+                                    {# <i class="fas fa-search fa-sm"></i>#}
+                                    {# </button>#}
+                                {# </div>#}
+                            {# </div>#}
+                        {# </form>#}
+                        {##}
+                        {# <!-- 用户按钮 -->#}
+                        {# <li class="nav-item dropdown no-arrow">#}
+                            {# <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" #} {#
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">#}
+                                {# <span class="mr-2 d-none d-lg-inline text-gray-600 small">管理员</span>#}
+                                {# <img class="img-profile rounded-circle" #} {# src="/static/img/undraw_profile.svg">#}
+                                {# </a>#}
+                            {# <!-- Dropdown - User Information -->#}
+                            {# <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" #} {#
+                                aria-labelledby="userDropdown">#}
+                                {# <a class="dropdown-item" href="#">#}
+                                    {# <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>#}
+                                    {# 个人#}
+                                    {# </a>#}
+                                {# <a class="dropdown-item" href="#">#}
+                                    {# <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>#}
+                                    {# 管理#}
+                                    {# </a>#}
+                                {# <a class="dropdown-item" href="#">#}
+                                    {# <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>#}
+                                    {# 日志#}
+                                    {# </a>#}
+                                {# <div class="dropdown-divider"></div>#}
+                                {# <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">#}
+                                    {# <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>#}
+                                    {# 注销#}
+                                    {# </a>#}
+                                {# </div>#}
+                            {# </li>#}
+
+
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    <!-- 顶部标题 -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card border-0 bg-primary-soft">
+                                <div class="card-body p-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-xl-4 col-lg-4">
+                                            <div class="text-primary">
+                                                <h2 class="mb-2 font-weight-bold text-dark">薪资预测分析</h2>
+                                                <p class="mb-0 text-primary-60">
+                                                    <i class="fas fa-chart-line mr-2"></i>
+                                                    实时数据分析与预测
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-8 col-lg-8">
+                                            <div
+                                                class="d-flex justify-content-xl-end align-items-center mt-4 mt-xl-0 flex-wrap">
+                                                <div class="stat-card mr-3 mb-2">
+                                                    <div class="stat-label">预测结果</div>
+                                                    <div class="stat-value text-primary" id="header-predicted-salary">
+                                                        <i class="fas fa-chart-bar"></i>
+                                                        <span>等待预测...</span>
+                                                    </div>
+                                                </div>
+                                                <div class="stat-card mr-3 mb-2">
+                                                    <div class="stat-label">准确率</div>
+                                                    <div class="stat-value text-success" id="header-accuracy">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        <span>--</span>
+                                                    </div>
+                                                </div>
+                                                <div class="stat-card mr-3 mb-2">
+                                                    <div class="stat-label">预测算法</div>
+                                                    <div class="stat-value text-info" id="header-algorithm">
+                                                        <i class="fas fa-brain"></i>
+                                                        <span>XGBoost</span>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-filter mb-2" onclick="toggleAdvancedFilter()">
+                                                    <i class="fas fa-sliders-h mr-2"></i>
+                                                    高级筛选
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据概览卡片 -->
+                    <div class="row">
+                        <!-- 平均薪资卡片 -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">平均薪资
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">¥12,000</div>
+                                            <div class="text-xs text-success mt-2">
+                                                <i class="fas fa-arrow-up"></i> 12.3% 环比增长
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 岗位数量卡片 -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">岗位数量
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">102,467</div>
+                                            <div class="text-xs text-danger mt-2">
+                                                <i class="fas fa-arrow-down"></i> 5.2% 环比下降
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-briefcase fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 人才需求指数卡片 -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">人才需求指数
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">0.86</div>
+                                            <div class="text-xs text-success mt-2">
+                                                <i class="fas fa-arrow-up"></i> 8.7% 环比增长
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 市场活跃度卡片 -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">市场活跃度
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">92%</div>
+                                            <div class="text-xs text-success mt-2">
+                                                <i class="fas fa-arrow-up"></i> 15.4% 环比增长
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-chart-line fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 高级筛选面板 -->
+                    <div class="bg-white rounded-lg shadow-sm p-4 mb-4" id="advancedFilter" style="display: none;">
+                        <form id="salaryPredictForm" class="needs-validation" novalidate>
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="form-row">
+                                <div class="form-group col-md-3">
+                                    <label for="city">城市</label>
+                                    <select class="form-control select2-city" id="city" name="city" required>
+                                        <option value="">选择或输入城市</option>
+                                        <option value="北京">北京</option>
+                                        <option value="上海">上海</option>
+                                        <option value="广州">广州</option>
+                                        <option value="深圳">深圳</option>
+                                        <option value="杭州">杭州</option>
+                                        <option value="南京">南京</option>
+                                        <option value="成都">成都</option>
+                                        <option value="武汉">武汉</option>
+                                        <option value="西安">西安</option>
+                                        <option value="重庆">重庆</option>
+                                    </select>
+                                    <div class="invalid-feedback">请选择或输入城市</div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="district">地区</label>
+                                    <select class="form-control select2-district" id="district" name="district"
+                                        required>
+                                        <option value="">选择或输入地区</option>
+                                    </select>
+                                    <div class="invalid-feedback">请选择或输入地区</div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="jobCategory">岗位类别</label>
+                                    <select class="form-control" id="jobCategory" name="jobCategory" required>
+                                        <option value="">选择岗位类别</option>
+                                        <option value="前端">前端开发</option>
+                                        <option value="后端">后端开发</option>
+                                        <option value="全栈">全栈开发</option>
+                                        <option value="移动">移动开发</option>
+                                        <option value="算法">算法工程师</option>
+                                    </select>
+                                    <div class="invalid-feedback">请选择岗位类别</div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="jobTitle">岗位名称</label>
+                                    <input type="text" class="form-control" id="jobTitle" name="jobTitle"
+                                        placeholder="输入岗位名称" required>
+                                    <div class="invalid-feedback">请输入岗位名称</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-3">
+                                    <label for="companySize">公司规模</label>
+                                    <select class="form-control" id="companySize" name="companySize" required>
+                                        <option value="">选择公司规模</option>
+                                        <option value="0-50">0-50人</option>
+                                        <option value="50-200">50-200人</option>
+                                        <option value="200-1000">200-1000人</option>
+                                        <option value="1000+">1000人以上</option>
+                                    </select>
+                                    <div class="invalid-feedback">请选择公司规模</div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="education">学历要求 <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="education" name="education" required>
+                                        <option value="">请选择学历</option>
+                                        <option value="大专">大专</option>
+                                        <option value="本科">本科</option>
+                                        <option value="硕士">硕士</option>
+                                        <option value="博士">博士</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        请选择学历要求
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="experience">工作经验</label>
+                                    <select class="form-control" id="experience" name="experience" required>
+                                        <option value="">选择工作经验</option>
+                                        <option value="应届">应届生</option>
+                                        <option value="1-3">1-3年</option>
+                                        <option value="3-5">3-5年</option>
+                                        <option value="5+">5年以上</option>
+                                    </select>
+                                    <div class="invalid-feedback">请选择工作经验</div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="skills">技能要求</label>
+                                    <input type="text" class="form-control" id="skills" name="skills"
+                                        placeholder="输入技能要求" required>
+                                    <div class="invalid-feedback">请输入技能要求</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-12 text-center">
+                                    <button type="reset" class="btn btn-light btn-lg shadow-sm px-5 mr-3">
+                                        <i class="fas fa-undo mr-2"></i>重置
+                                    </button>
+                                    <button type="submit" class="btn btn-primary btn-lg shadow-sm px-5"
+                                        id="salary-submit">
+                                        <i class="fas fa-chart-line mr-2"></i>开始预测
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+
+                    <!-- 图表区域 -->
+                    <div class="row">
+                        <!-- 影响因素分析 -->
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow-lg mb-4 border-0 hover-shadow">
+                                <div
+                                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-gradient-light">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        <i class="fas fa-chart-bar mr-2"></i>影响因素分析
+                                    </h6>
+                                    <div class="dropdown no-arrow">
+                                        <button class="btn btn-link dropdown-toggle" type="button" id="factorsDropdown"
+                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-filter fa-sm fa-fw text-gray-600"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-right shadow-lg animated--fade-in">
+                                            <a class="dropdown-item active" href="#" data-chart="multiBar">多维柱状图</a>
+                                            <a class="dropdown-item" href="#" data-chart="heatmap">相关性热力图</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div id="factorsAnalysisChart" style="height: 320px;"></div>
+                                    <!-- 维度选择器 -->
+                                    <div class="mt-3">
+                                        <div class="form-row">
+                                            <div class="col-md-4">
+                                                <!-- <select class="form-control" id="xAxisSelect">
+                                                    <option value="education">学历层次</option>
+                                                    <option value="experience">工作经验</option>
+                                                    <option value="city">城市</option>
+                                                    <option value="industry">行业</option>
+                                                </select> -->
+                                            </div>
+                                            <div class="col-md-4">
+                                                <!-- <select class="form-control" id="colorSelect">
+                                                    <option value="experience">工作经验</option>
+                                                    <option value="education">学历层次</option>
+                                                    <option value="city">城市</option>
+                                                    <option value="industry">行业</option>
+                                                </select> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 预测结果分析和多维对比分析 -->
+                    <div class="row">
+                        <!-- 预测值vs实际值 -->
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card shadow-lg mb-4 border-0 hover-shadow">
+                                <div class="card-header py-3 bg-gradient-light">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        <i class="fas fa-chart-scatter mr-2"></i>预测值 vs 实际值
+                                    </h6>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div id="predictionScatterChart" style="height: 320px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 雷达图 -->
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card shadow-lg mb-4 border-0 hover-shadow">
+                                <div class="card-header py-3 bg-gradient-light">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        <i class="fas fa-chart-radar mr-2"></i>岗位特征权重分析
+                                    </h6>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div id="radarChart" style="height: 320px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <!-- 添加新的样式 -->
+                <style>
+                    .hover-shadow {
+                        transition: all 0.3s ease;
+                    }
+
+                    .hover-shadow:hover {
+                        transform: translateY(-5px);
+                        box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175) !important;
+                    }
+
+                    .bg-gradient-light {
+                        background: linear-gradient(to right, #f8f9fc, #ffffff);
+                    }
+
+                    .card-header .fas {
+                        opacity: 0.8;
+                    }
+
+                    .dropdown-item.active {
+                        background-color: #4e73df;
+                        color: white;
+                    }
+
+                    .chart-area {
+                        position: relative;
+                        height: 100%;
+                        width: 100%;
+                    }
+
+                    .bg-gradient-primary-to-secondary {
+                        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+                    }
+
+                    .btn-white {
+                        background-color: #fff;
+                        border-color: #e3e6f0;
+                        color: #3a3b45;
+                        transition: all 0.2s ease;
+                    }
+
+                    .btn-white:hover {
+                        background-color: #f8f9fc;
+                        transform: translateY(-1px);
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
+                    }
+
+                    .dropdown-menu {
+                        border: none;
+                        border-radius: 0.5rem;
+                    }
+
+                    .dropdown-item {
+                        padding: 0.5rem 1.5rem;
+                        transition: all 0.2s ease;
+                    }
+
+                    .dropdown-item:hover {
+                        background-color: #f8f9fc;
+                        padding-left: 1.75rem;
+                    }
+
+                    .dropdown-item.active {
+                        background-color: #4e73df;
+                        color: #fff;
+                    }
+
+                    .rounded-lg {
+                        border-radius: 0.5rem !important;
+                    }
+
+                    .btn-lg {
+                        border-radius: 0.5rem;
+                        font-weight: 500;
+                        transition: all 0.2s ease;
+                    }
+
+                    .btn-lg:hover {
+                        transform: translateY(-2px);
+                    }
+
+                    .btn-light {
+                        background-color: #f8f9fc;
+                        border-color: #e3e6f0;
+                    }
+
+                    .btn-light:hover {
+                        background-color: #eaecf4;
+                        border-color: #d1d3e2;
+                    }
+
+                    .hover-lift {
+                        transition: all 0.3s ease;
+                    }
+
+                    .hover-lift:hover {
+                        transform: translateY(-3px);
+                        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+                    }
+
+                    .shadow-hover {
+                        transition: all 0.3s ease;
+                    }
+
+                    .shadow-hover:hover {
+                        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+                        background: #fff !important;
+                    }
+
+                    .btn-light {
+                        background: rgba(255, 255, 255, 0.9);
+                        border: none;
+                    }
+
+                    .bg-gradient-primary-to-secondary {
+                        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+                    }
+
+                    .bg-primary-soft {
+                        background: #4154f1;
+                        border-radius: 16px;
+                    }
+
+                    .text-gray-600 {
+                        color: #7cb3fa;
+                        opacity: 0.9;
+                    }
+
+                    .text-dark {
+                        color: #fcfafa !important;
+                    }
+
+                    .stat-card {
+                        background: #ffffff;
+                        border-radius: 12px;
+                        padding: 12px 20px;
+                        min-width: 140px;
+                        transition: all 0.3s ease;
+                    }
+
+                    .stat-card:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                    }
+
+                    .stat-label {
+                        font-size: 13px;
+                        color: #6c757d;
+                        margin-bottom: 4px;
+                    }
+
+                    .stat-value {
+                        font-size: 18px;
+                        font-weight: 600;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                    }
+
+                    .btn-filter {
+                        background: rgba(255, 255, 255, 0.15);
+                        color: #ffffff;
+                        border: 1px solid rgba(255, 255, 255, 0.3);
+                        border-radius: 12px;
+                        padding: 12px 24px;
+                        font-weight: 500;
+                        transition: all 0.3s ease;
+                    }
+
+                    .btn-filter:hover {
+                        background: rgba(255, 255, 255, 0.25);
+                        color: #ffffff;
+                        transform: translateY(-2px);
+                    }
+                </style>
+
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; KOISHI DATA </span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/static/vendor/jquery/jquery.min.js"></script>
+    <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/static/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/static/js/sb-admin-2.min.js"></script>
+
+    <script src="/static/js/demo/chart-area-demo.js"></script>
+    <!--表单验证脚本-->
+    <script>
+        // 获取 CSRF 令牌
+        var csrfToken = "{{ csrf_token() }}";
+
+        // 设置 AJAX 默认 headers
+        $.ajaxSetup({
+            beforeSend: function (xhr, settings) {
+                if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+                    xhr.setRequestHeader("X-CSRFToken", csrfToken);
+                }
+            }
+        });
+
+        // 表单提交处理
+        $(document).ready(function () {
+            const form = $('#salaryPredictForm');
+
+            // 表单验证函数
+            function validateForm() {
+                let isValid = true;
+
+                // 检查所有必填字段
+                form.find('[required]').each(function () {
+                    if (!$(this).val()) {
+                        $(this).addClass('is-invalid');
+                        isValid = false;
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+
+                return isValid;
+            }
+
+            // 输入变化时移除错误提示
+            form.find('input, select').on('change', function () {
+                $(this).removeClass('is-invalid');
+            });
+
+            // 表单提交处理
+            form.on('submit', function (e) {
+                e.preventDefault();
+
+                // 进行表单验证
+                if (!validateForm()) {
+                    return false;
+                }
+
+                // 获取表单数据
+                const formData = {
+                    city: $('#city').val(),
+                    district: $('#district').val(),
+                    jobCategory: $('#jobCategory').val(),
+                    jobTitle: $('#jobTitle').val(),
+                    companySize: $('#companySize').val(),
+                    education: $('#education').val(),
+                    experience: $('#experience').val(),
+                    skills: $('#skills').val()
+                };
+
+                // 发送 POST 请求到后端
+                $.ajax({
+                    url: '/salary_submit',
+                    type: 'POST',
+                    data: JSON.stringify(formData),
+                    contentType: 'application/json',
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            // 更新顶部预测结果
+                            $('#header-predicted-salary span').text('¥' + response.predicted_salary);
+                            $('#header-accuracy span').text(response.accuracy + '%');
+                            $('#header-algorithm span').text(response.algorithm);
+
+                            // 更新模态框结果
+                            $('#predicted-salary').text('¥' + response.predicted_salary);
+                            $('#salary-range').text('¥' + response.salary_range.min + ' - ¥' + response.salary_range.max);
+                            $('#prediction-accuracy').text(response.accuracy + '%');
+                            $('#algorithm-used').text(response.algorithm);
+
+                            // 显示结果模态框
+                            $('#resultModal').modal('show');
+
+                            // 添加动画效果
+                            $('.stat-card').addClass('animate__animated animate__pulse');
+                            setTimeout(function () {
+                                $('.stat-card').removeClass('animate__animated animate__pulse');
+                            }, 1000);
+                        } else {
+                            alert('预测失败：' + response.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        let errorMessage = '请求失败';
+                        if (xhr.responseJSON) {
+                            errorMessage += '：' + xhr.responseJSON.message;
+                        }
+                        alert(errorMessage);
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- 添加结果显示模态框 -->
+    <div class="modal fade" id="resultModal" tabindex="-1" role="dialog" aria-labelledby="resultModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="resultModalLabel">薪资预测结果</h5>
+                    <button class="close text-white" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <h2 class="text-primary" id="predicted-salary">¥ --,---.--</h2>
+                            <p class="text-muted" id="salary-range">预测范围: ¥ --,---.-- 至 ¥ --,---.--</p>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card border-left-success shadow h-100 py-2">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                    预测准确率</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800"
+                                                    id="prediction-accuracy">--.--%</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-left-info shadow h-100 py-2">
+                                    <div class="card-body">
+                                        <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">预测算法
+                                                </div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800" id="algorithm-used">
+                                                    --</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-brain fa-2x text-gray-300"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info" role="alert">
+                            <p class="mb-0">本预测基于大数据分析，仅供参考</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" type="button" data-dismiss="modal">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 在 </body> 标签前添加图表初始化脚本 -->
+    <script>
+        // 图表初始化函数
+        function initializeCharts() {
+            // 初始化影响因素分析图表
+            initFactorsAnalysis();
+            // 初始化预测结果图表
+            initPredictionAnalysis();
+            // 初始化多维对比图表
+            initMultiDimensionalAnalysis();
+        }
+
+        // 影响因素分析图表
+        function initFactorsAnalysis() {
+            const chart = echarts.init(document.getElementById('factorsAnalysisChart'));
+
+            // 显示多维柱状图
+            function showMultiBarChart() {
+                const option = {
+                    tooltip: {
+                        trigger: 'axis',
+                        axisPointer: {
+                            type: 'shadow'
+                        },
+                        formatter: function (params) {
+                            let result = `${params[0].axisValue}<br/>`;
+                            params.forEach(param => {
+                                result += `${param.seriesName}: ${param.value}k<br/>`;
+                            });
+                            return result;
+                        }
+                    },
+                    legend: {
+                        data: ['1-3年', '3-5年', '5年以上'],
+                        bottom: 0
+                    },
+                    grid: {
+                        left: '5%',
+                        right: '5%',
+                        top: '5%',
+                        bottom: '15%',
+                        containLabel: true
+                    },
+                    xAxis: {
+                        type: 'category',
+                        data: ['大专', '本科', '硕士', '博士'],
+                        axisLabel: {
+                            interval: 0
+                        }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        name: '平均薪资(K)',
+                        max: 30,
+                        splitNumber: 6
+                    },
+                    series: [
+                        {
+                            name: '1-3年',
+                            type: 'bar',
+                            data: [8, 12, 15, 18],
+                            itemStyle: {
+                                color: '#4e73df'
+                            }
+                        },
+                        {
+                            name: '3-5年',
+                            type: 'bar',
+                            data: [12, 16, 20, 24],
+                            itemStyle: {
+                                color: '#1cc88a'
+                            }
+                        },
+                        {
+                            name: '5年以上',
+                            type: 'bar',
+                            data: [15, 20, 25, 30],
+                            itemStyle: {
+                                color: '#36b9cc'
+                            }
+                        }
+                    ]
+                };
+                chart.setOption(option);
+            }
+
+            // 显示相关性热力图
+            function showHeatmap() {
+                const option = {
+                    tooltip: {
+                        position: 'top'
+                    },
+                    grid: {
+                        height: '50%',
+                        top: '10%'
+                    },
+                    xAxis: {
+                        type: 'category',
+                        data: ['学历', '经验', '技能', '城市', '公司规模'],
+                        splitArea: {
+                            show: true
+                        }
+                    },
+                    yAxis: {
+                        type: 'category',
+                        data: ['薪资'],
+                        splitArea: {
+                            show: true
+                        }
+                    },
+                    visualMap: {
+                        min: -1,
+                        max: 1,
+                        calculable: true,
+                        orient: 'horizontal',
+                        left: 'center',
+                        bottom: '15%'
+                    },
+                    series: [{
+                        name: '相关性',
+                        type: 'heatmap',
+                        data: [
+                            [0, 0, 0.8],
+                            [1, 0, 0.9],
+                            [2, 0, 0.7],
+                            [3, 0, 0.6],
+                            [4, 0, 0.5]
+                        ],
+                        label: {
+                            show: true
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }]
+                };
+                chart.setOption(option);
+            }
+
+            // 初始显示多维柱状图
+            showMultiBarChart();
+
+            // 切换图表类型的事件监听
+            document.querySelectorAll('#factorsDropdown + .dropdown-menu .dropdown-item').forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const chartType = this.getAttribute('data-chart');
+                    if (chartType === 'multiBar') {
+                        showMultiBarChart();
+                    } else if (chartType === 'heatmap') {
+                        showHeatmap();
+                    }
+                });
+            });
+        }
+
+        // 预测结果分析图表
+        function initPredictionAnalysis() {
+            // 预测值vs实际值散点图
+            const scatterChart = echarts.init(document.getElementById('predictionScatterChart'));
+            const scatterOption = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function (params) {
+                        return `实际值: ${params.data[0]}k<br/>预测值: ${params.data[1]}k`;
+                    }
+                },
+                grid: {
+                    left: '5%',
+                    right: '5%',
+                    top: '5%',
+                    bottom: '15%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'value',
+                    name: '实际薪资(K)',
+                    max: 30,
+                    splitNumber: 6
+                },
+                yAxis: {
+                    type: 'value',
+                    name: '预测薪资(K)',
+                    max: 30,
+                    splitNumber: 6
+                },
+                series: [{
+                    type: 'scatter',
+                    data: generateScatterData(),
+                    symbolSize: 10,
+                    itemStyle: {
+                        color: '#4e73df',
+                        opacity: 0.7
+                    }
+                },
+                {
+                    type: 'line',
+                    data: [[0, 0], [30, 30]],
+                    showSymbol: false,
+                    lineStyle: {
+                        type: 'dashed',
+                        color: '#e74a3b',
+                        opacity: 0.5
+                    }
+                }]
+            };
+            scatterChart.setOption(scatterOption);
+
+            // 生成散点图数据
+            function generateScatterData() {
+                const data = [];
+                for (let i = 0; i < 50; i++) {
+                    const x = Math.random() * 30;
+                    const y = x + (Math.random() - 0.5) * 5;
+                    data.push([x.toFixed(1), y.toFixed(1)]);
+                }
+                return data;
+            }
+        }
+
+        // 多维对比分析图表
+        function initMultiDimensionalAnalysis() {
+            const radarChart = echarts.init(document.getElementById('radarChart'));
+            const radarOption = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                radar: {
+                    indicator: [
+                        { name: '学历要求', max: 100 },
+                        { name: '工作经验', max: 100 },
+                        { name: '技能水平', max: 100 },
+                        { name: '岗位难度', max: 100 },
+                        { name: '行业前景', max: 100 }
+                    ],
+                    center: ['50%', '50%'],
+                    radius: '65%',
+                    splitNumber: 4,
+                    shape: 'circle',
+                    axisName: {
+                        color: '#333',
+                        fontSize: 12
+                    },
+                    splitArea: {
+                        areaStyle: {
+                            color: ['#f8f9fc', '#eaecf4', '#dddfeb', '#d1d3e2'],
+                            opacity: 0.8
+                        }
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e3e6f0'
+                        }
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#e3e6f0'
+                        }
+                    }
+                },
+                series: [{
+                    name: '特征权重',
+                    type: 'radar',
+                    data: [{
+                        value: [85, 90, 95, 80, 88],
+                        name: '权重分布',
+                        itemStyle: {
+                            color: '#4e73df'
+                        },
+                        areaStyle: {
+                            color: '#4e73df',
+                            opacity: 0.2
+                        },
+                        lineStyle: {
+                            width: 2
+                        }
+                    }]
+                }]
+            };
+            radarChart.setOption(radarOption);
+        }
+
+        // 页面加载完成后初始化所有图表
+        $(document).ready(function () {
+            initializeCharts();
+
+            // 监听窗口大小变化，调整图表大小
+            window.addEventListener('resize', function () {
+                const charts = document.querySelectorAll('[id$="Chart"]');
+                charts.forEach(function (chartDom) {
+                    const chart = echarts.getInstanceByDom(chartDom);
+                    if (chart) {
+                        chart.resize();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- 页面自定义脚本 -->
+    <script>
+        // 表单提交处理
+        $(document).ready(function () {
+            $('#salary-data').on('submit', function (e) {
+                e.preventDefault(); // 阻止表单默认提交
+
+                // 获取表单数据
+                const formData = new FormData(this);
+
+                // 发送 POST 请求到后端
+                $.ajax({
+                    url: '/salary_submit',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.success) {
+                            // 更新预测结果
+                            $('#predicted-salary').text(response.predicted_salary);
+                            $('#salary-range-min').text(response.salary_range.min);
+                            $('#salary-range-max').text(response.salary_range.max);
+                            $('#prediction-accuracy').text(response.accuracy + '%');
+                            $('#algorithm-used').text(response.algorithm);
+
+                            // 显示结果模态框
+                            $('#predictionResultModal').modal('show');
+                        } else {
+                            // 显示错误消息
+                            alert('预测失败：' + response.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        alert('服务器错误，请稍后重试');
+                        console.error('Error:', error);
+                    }
+                });
+            });
+        });
+
+        // 刷新数据函数
+        function refreshData() {
+            // 显示加载动画
+            const refreshBtn = document.querySelector('button[onclick="refreshData()"]');
+            const icon = refreshBtn.querySelector('i');
+            icon.classList.add('fa-spin');
+            refreshBtn.disabled = true;
+
+            // 模拟数据刷新
+            setTimeout(() => {
+                // 更新时间显示
+                const now = new Date();
+                const timeString = now.getFullYear() + '-' +
+                    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(now.getDate()).padStart(2, '0') + ' ' +
+                    String(now.getHours()).padStart(2, '0') + ':' +
+                    String(now.getMinutes()).padStart(2, '0');
+                document.getElementById('updateTime').textContent = timeString;
+
+                // 恢复按钮状态
+                icon.classList.remove('fa-spin');
+                refreshBtn.disabled = false;
+            }, 1000);
+        }
+    </script>
+
+    <script>
+        // 显示当前日期
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+
+        // 页面加载完成后执行
+        $(document).ready(function () {
+            updateCurrentDate();
+        });
+    </script>
+
+    <!-- 添加时间范围选择的JavaScript -->
+    <script>
+        $(document).ready(function () {
+            // 时间范围选择
+            $('.dropdown-item').click(function (e) {
+                e.preventDefault();
+                const value = $(this).data('value');
+                const text = $(this).text();
+                $('#selectedTimeRange').text(text);
+
+                // 更新激活状态
+                $('.dropdown-item').removeClass('active');
+                $(this).addClass('active');
+
+                // 这里可以添加更新数据的逻辑
+                // updateData(value);
+            });
+        });
+    </script>
+
+    <!-- 切换高级筛选面板 -->
+    <script>
+        function toggleAdvancedFilter() {
+            const filterPanel = document.getElementById('advancedFilter');
+            if (filterPanel.style.display === 'none') {
+                filterPanel.style.display = 'block';
+                // 平滑滚动到筛选面板
+                filterPanel.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                filterPanel.style.display = 'none';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // 初始化城市选择器
+            $('.select2-city').select2({
+                placeholder: '选择或输入城市',
+                allowClear: true,
+                tags: true,
+                language: {
+                    noResults: function () {
+                        return "没有找到相关城市，可以直接输入";
+                    }
+                }
+            });
+
+            // 城市地区联动数据
+            const districtData = {
+                '北京': ['朝阳区', '海淀区', '丰台区', '西城区', '东城区', '昌平区', '大兴区'],
+                '上海': ['浦东新区', '徐汇区', '静安区', '普陀区', '虹口区', '杨浦区'],
+                '广州': ['天河区', '越秀区', '海珠区', '白云区', '黄埔区', '番禺区'],
+                '深圳': ['南山区', '福田区', '罗湖区', '宝安区', '龙岗区', '龙华区'],
+                '杭州': ['西湖区', '滨江区', '上城区', '下城区', '江干区', '拱墅区']
+            };
+
+            // 初始化地区选择器
+            $('.select2-district').select2({
+                placeholder: '选择或输入地区',
+                allowClear: true,
+                tags: true,
+                language: {
+                    noResults: function () {
+                        return "没有找到相关地区，可以直接输入";
+                    }
+                }
+            });
+
+            // 监听城市变化，更新地区选项
+            $('#city').on('change', function () {
+                const city = $(this).val();
+                const $district = $('#district');
+                $district.empty().append('<option value="">选择或输入地区</option>');
+
+                if (city && districtData[city]) {
+                    districtData[city].forEach(function (district) {
+                        $district.append(new Option(district, district));
+                    });
+                }
+
+                $district.trigger('change');
+            });
+
+            // 自定义验证
+            const form = $('#salary-data');
+            form.on('submit', function (e) {
+                const city = $('#city').val();
+                const district = $('#district').val();
+
+                if (!city || !district) {
+                    e.preventDefault();
+                    if (!city) {
+                        $('#city').next('.select2-container').addClass('is-invalid');
+                    }
+                    if (!district) {
+                        $('#district').next('.select2-container').addClass('is-invalid');
+                    }
+                    return false;
+                }
+            });
+
+            // 清除验证错误
+            $('.select2-city, .select2-district').on('select2:select', function () {
+                $(this).next('.select2-container').removeClass('is-invalid');
+            });
+        });
+    </script>
+</body>
+
+</html>

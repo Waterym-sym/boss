@@ -1,0 +1,42 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Flask / local runtime ----
+logs/
+*.log
+instance/
+.cache/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Bundled environments & build artifacts (too large for GitHub) ----
+01-程序源码/demo/
+01-程序源码/build/
+01-程序源码/dist/
+*.spec
+*.pkg
+
+# ---- Oversized dumps / media (GitHub hard limit 100MB) ----
+03-系统演示视频.mp4
+06-数据库脚本文件.sql
+01-程序源码/sql/spiderdatabase.sql
+01-程序源码/model/salary/data/processed_data.csv
+
+# ---- Optional local packaging leftovers ----
+*.exe

@@ -1,0 +1,175 @@
+<!-- # 注册页面 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>SB Admin 2 - Register</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="/static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="/static/css/sb-admin-2.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-primary">
+
+    <div class="container">
+
+        <div class="card o-hidden border-0 shadow-lg my-5">
+            <div class="card-body p-0">
+                <!-- Nested Row within Card Body -->
+                <div class="row">
+                    <div class="col-lg-5 d-none d-lg-block bg-register-image"></div>
+                    <div class="col-lg-7">
+                        <div class="p-5">
+                            <div class="text-center">
+                                <h1 class="h4 text-gray-900 mb-4">创建账户</h1>
+                            </div>
+                            <form class="user" id="registerForm" method="POST" action="/api/register">
+                                <div class="form-group">
+                                    <input type="text" class="form-control form-control-user" id="username"
+                                        name="username" placeholder="用户名" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control form-control-user" id="email" name="email"
+                                        placeholder="电子邮箱" required>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-sm-6 mb-3 mb-sm-0">
+                                        <input type="password" class="form-control form-control-user" id="password"
+                                            name="password" placeholder="密码" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input type="password" class="form-control form-control-user"
+                                            id="confirmPassword" name="confirmPassword" placeholder="确认密码" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="custom-control custom-checkbox small">
+                                        <input type="checkbox" class="custom-control-input" id="agreeTerms"
+                                            name="agreeTerms" required>
+                                        <label class="custom-control-label" for="agreeTerms">
+                                            我同意所有条款和条件
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-user btn-block">
+                                    注册账户
+                                </button>
+                                <div id="registerAlert" class="alert mt-3" style="display: none;"></div>
+                            </form>
+                            <hr>
+                            <div class="text-center">
+                                <a class="small" href="forgot-password.html">忘记密码?</a>
+                            </div>
+                            <div class="text-center">
+                                <a class="small" href="login.html">已有账户? 登录!</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="/static/vendor/jquery/jquery.min.js"></script>
+    <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="/static/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="/static/js/sb-admin-2.min.js"></script>
+
+    <!-- 添加注册表单处理脚本 -->
+    <script>
+        $(document).ready(function () {
+            $('#registerForm').on('submit', function (e) {
+                e.preventDefault();
+
+                // 获取表单数据
+                var username = $('#username').val();
+                var email = $('#email').val();
+                var password = $('#password').val();
+                var confirmPassword = $('#confirmPassword').val();
+                var agreeTerms = $('#agreeTerms').is(':checked');
+
+                // 表单验证
+                if (!agreeTerms) {
+                    showAlert('danger', '请同意条款和条件才能继续');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showAlert('danger', '两次输入的密码不一致');
+                    return;
+                }
+
+                // 显示加载状态
+                var submitBtn = $(this).find('button[type="submit"]');
+                var originalText = submitBtn.text();
+                submitBtn.html('<i class="fa fa-spinner fa-spin"></i> 处理中...').prop('disabled', true);
+
+                // 发送AJAX请求
+                $.ajax({
+                    url: '/api/register',
+                    type: 'POST',
+                    data: {
+                        username: username,
+                        email: email,
+                        password: password
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            showAlert('success', '注册成功！正在跳转到登录页面...');
+                            setTimeout(function () {
+                                window.location.href = '/login';
+                            }, 2000);
+                        } else {
+                            showAlert('danger', response.message || '注册失败，请稍后重试');
+                            submitBtn.text(originalText).prop('disabled', false);
+                        }
+                    },
+                    error: function (xhr) {
+                        var errorMsg = '注册失败，请稍后重试';
+                        try {
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.message) {
+                                errorMsg = response.message;
+                            }
+                        } catch (e) { }
+
+                        showAlert('danger', errorMsg);
+                        submitBtn.text(originalText).prop('disabled', false);
+                    }
+                });
+            });
+
+            // 显示警告消息
+            function showAlert(type, message) {
+                var alertBox = $('#registerAlert');
+                alertBox.removeClass('alert-success alert-danger')
+                    .addClass('alert-' + type)
+                    .html(message)
+                    .show();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
